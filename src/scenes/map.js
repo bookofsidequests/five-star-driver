@@ -57,6 +57,7 @@ function bfs(a, b) {
 }
 
 export const mapScene = {
+  fullHeight: true,
   enter(params = {}) {
     if (!statics) statics = buildStatics();
     const start = state.car || { x: M.houses[0].door[0], y: M.houses[0].door[1] };

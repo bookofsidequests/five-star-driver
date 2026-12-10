@@ -1,5 +1,6 @@
 // Battle scene. One engine for every relative and for the three-phase Christmas dinner.
 // A "fight" is a list of phases; relatives have one phase, dinner has three.
+// Every line they say asks for one move (the gold key word). Right move hits hard, repeats do nothing.
 import { game, go, flip, W, H } from '../engine.js';
 import { img } from '../assets.js';
 import { sfx } from '../audio.js';
@@ -10,16 +11,21 @@ import { BALANCE as B, MOVES, MOVE_ORDER, WHANAU, KEYS, DINNER } from '../data/w
 
 const BTN_Y = 366, SLOT = 56;
 const SPEECH = { x: 6, y: 256, w: 276, h: 72 };
-const BIG_MSG = ['BIG HIT! They lose the thread.', 'Right on target!', 'That did it. They soften.'];
-const SMALL_MSG = ['A small dent.', 'They barely noticed.', 'Not quite what they wanted.'];
 const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+const WRONG_TIP = 'HINT: MATCH YOUR MOVE TO THE GOLD WORD. NO REPEATS IN A ROW.';
+
+/** [text, want, key, ok, who] -> object */
+const toLine = (a) => ({ t: a[0], want: a[1] || null, key: a[2] || null, ok: a[3] || '', who: a[4] || null });
 
 /** Turn a relative or the dinner into a list of phases. */
 function makeFight(params) {
   if (params.dinner) {
     return {
       dinner: true, name: DINNER.name, backdrop: 'hall',
-      phases: DINNER.phases.map(p => ({ ...p, labels: {} })),
+      phases: DINNER.phases.map(p => ({
+        annoy: p.annoy, labels: {}, opener: toLine(p.opener), pool: p.lines.map(toLine),
+        miss: ['Nobody is listening!', 'That is not what we needed!', 'Hmm, not quite.'],
+      })),
     };
   }
   const p = WHANAU[params.key];
@@ -27,16 +33,10 @@ function makeFight(params) {
   return {
     key: p.key, name: p.name, backdrop: 'backyard',
     phases: [{
-      weak: p.weak, annoy: isNan ? 4 : (p.annoy || B.annoy), special: p.special, labels: p.labels || {},
-      opener: p.opener, lines: p.lines, hint: p.hint, barLabel: isNan ? 'STORY' : 'ANNOYED',
+      annoy: isNan ? 4 : B.annoy, special: p.special, labels: p.labels || {}, miss: p.miss,
+      opener: toLine(p.opener), pool: p.lines.map(toLine), barLabel: isNan ? 'STORY' : 'ANNOYED',
     }],
   };
-}
-
-function damage(move, ph) {
-  if (ph.special === 'nan') return move === 'nod' ? 1 : 0;      // Nan cannot be beaten, only listened to
-  if (move === ph.weak) return B.big;
-  return move === 'nod' ? B.tiny : B.small;
 }
 
 export const battleScene = {
@@ -49,6 +49,7 @@ export const battleScene = {
     this.float = null; this.shake = 0; this.cheer = 0;
     this.msg = ''; this.hintOn = false;
     this.nanStar = false;
+    this.firstFight = !this.fight.dinner && state.picked.length === 0;
     this.beginPhase();
   },
 
@@ -57,13 +58,15 @@ export const battleScene = {
   beginPhase() {
     const ph = this.ph;
     this.annoy = ph.annoy; this.turn = 0; this.hintOn = false;
-    this.msg = this.fight.dinner ? 'Course ' + (this.phaseIdx + 1) + ' of ' + this.fight.phases.length : '';
-    this.speak(ph.opener, null);
+    this.lastMove = null; this.lastLine = null;
+    this.msg = this.fight.dinner ? 'Course ' + (this.phaseIdx + 1) + ' of ' + this.fight.phases.length
+      : this.firstFight ? 'READ THEIR LINE. PICK THE MOVE THAT FITS THE GOLD WORD.' : '';
+    this.speak(ph.opener);
   },
 
-  /** They say a line and lose you some patience. */
-  speak(text, who) {
-    this.line = text; this.who = who; this.shown = 0; this.state = 'speaking'; this.wait = 0;
+  /** They say a line, and every second turn it costs you some patience. */
+  speak(line) {
+    this.cur = line; this.shown = 0; this.state = 'speaking'; this.wait = 0;
     if (this.turn % B.drainEvery === 0) addPatience(-B.drain);
     if (state.patience <= 0) this.loseStar();
   },
@@ -77,12 +80,14 @@ export const battleScene = {
     this.flash = 1;
   },
 
+  /** Next line: random, never the same line twice, and never one you could not answer (it would ask for your last move). */
   nextLine() {
     const ph = this.ph;
-    if (this.fight.dinner) {
-      const who = KEYS[(this.turn * 4 + this.phaseIdx * 3) % KEYS.length];
-      this.speak(WHANAU[who].name.split(' ')[0].toUpperCase() + ': ' + ph.lines[this.turn % ph.lines.length], who);
-    } else this.speak(ph.lines[this.turn % ph.lines.length], null);
+    if (ph.special === 'nan') { this.speak(ph.pool[this.turn % ph.pool.length]); return; }
+    let c = ph.pool.filter(l => l !== this.lastLine && l.want !== this.lastMove);
+    if (!c.length) c = ph.pool;
+    this.lastLine = rnd(c);
+    this.speak(this.lastLine);
   },
 
   // ---------- input ----------
@@ -98,21 +103,30 @@ export const battleScene = {
   },
 
   pick(move, i) {
-    const ph = this.ph, def = MOVES[move];
+    const ph = this.ph, cur = this.cur;
     this.pressed = i; this.pressT = 0.2;
-    addPatience(-def.cost);
-    let msg, dmg = damage(move, ph);
+    let msg, dmg = 0;
     if (move === 'nod') addPatience(B.bonusPatience);
     if (ph.special === 'nan') {
-      msg = move === 'nod' ? 'Nan beams. The story goes on.' : 'Nan did not hear you. Bless her.';
+      dmg = move === 'nod' ? 1 : 0;
+      msg = move === 'nod' ? 'Nan beams. The story goes on.' : rnd(ph.miss);
+      if (move !== 'nod') addPatience(-B.wrongCost);
       if (move === 'nod' && !this.nanStar && state.stars < 5) { this.nanStar = true; state.stars++; msg += ' BONUS STAR!'; sfx('star'); }
-    } else if (dmg >= B.big) { msg = rnd(BIG_MSG); sfx('big'); }
-    else { msg = rnd(SMALL_MSG); sfx('hit'); if (!this.hintOn) { this.hintOn = true; } }
+    } else if (move === this.lastMove) {
+      msg = 'THEY HAVE HEARD THAT ONE. TRY SOMETHING ELSE.';
+      addPatience(-B.wrongCost); sfx('bad');
+    } else if (move === cur.want) {
+      dmg = B.big; msg = cur.ok; sfx('big');
+    } else {
+      dmg = B.small; msg = rnd(ph.miss); addPatience(-B.wrongCost); sfx('hit');
+      this.hintOn = true;
+    }
+    this.lastMove = move;
     this.annoy = Math.max(0, this.annoy - dmg);
     this.msg = msg;
     this.float = dmg > 0 ? { text: '-' + dmg, t: 0 } : (move === 'nod' ? { text: '+1 PATIENCE', t: 0 } : null);
-    this.shake = dmg > 0 ? 0.4 : 0;
-    this.state = 'resolve'; this.wait = 1.0;
+    this.shake = dmg > 1 ? 0.4 : 0;
+    this.state = 'resolve'; this.wait = 1.3;
     this.turn++;
   },
 
@@ -145,7 +159,7 @@ export const battleScene = {
     if (this.flash > 0) this.flash -= dt;
     if (this.state === 'speaking') {
       this.shown += dt * 38;
-      if (this.shown >= this.line.length + 3) this.state = 'choose';
+      if (this.shown >= this.cur.t.length + 3) this.state = 'choose';
     } else if (this.state === 'resolve') {
       this.wait -= dt;
       if (this.wait <= 0) {
@@ -178,8 +192,9 @@ export const battleScene = {
       ctx.drawImage(c, 104 + sx, 232 - c.height + bounce);
     }
     // name tag
-    ctx.fillStyle = 'rgba(36,30,48,.75)'; ctx.fillRect(0, 34, 10 + this.fight.name.length * 6, 14);
-    drawText(ctx, this.fight.name, 5, 38, { color: COL.cream });
+    const tag = (this.cur && this.cur.who) ? WHANAU[this.cur.who].name : this.fight.name;
+    ctx.fillStyle = 'rgba(36,30,48,.75)'; ctx.fillRect(0, 34, 10 + tag.length * 6, 14);
+    drawText(ctx, tag, 5, 38, { color: COL.cream });
     // floating damage
     if (this.float) drawText(ctx, this.float.text, W / 2, 130 - this.float.t * 30, { scale: this.float.text.length > 3 ? 1 : 3, align: 'center', color: COL.gold, shadow: COL.ink });
 
@@ -194,21 +209,27 @@ export const battleScene = {
 
     // speech panel
     panel(ctx, SPEECH.x, SPEECH.y, SPEECH.w, SPEECH.h);
-    const text = this.line.slice(0, Math.min(this.line.length, Math.floor(this.shown)));
+    const cur = this.cur, who = cur.who;
     let tx = SPEECH.x + 14;
-    if (this.who) { head(ctx, this.who, SPEECH.x + 10, SPEECH.y + 24); tx += 28; }
-    const lines = wrapText(this.line, SPEECH.w - 28 - (this.who ? 28 : 0), 2);
-    let shownChars = text.length;
+    if (who) { head(ctx, who, SPEECH.x + 10, SPEECH.y + 24); tx += 28; }
+    const lines = wrapText(cur.t, SPEECH.w - 28 - (who ? 28 : 0), 2);
+    // the key word is drawn gold so the player can read what this line is asking for
+    const ks = cur.key ? cur.t.toLowerCase().indexOf(cur.key.toLowerCase()) : -1, ke = ks + (cur.key ? cur.key.length : 0);
+    let off = 0;
     lines.forEach((l, i) => {
-      const part = l.slice(0, Math.max(0, shownChars));
-      shownChars -= l.length + 1;
-      drawText(ctx, part, tx, SPEECH.y + 12 + i * 17, { scale: 2, color: COL.ink });
+      for (let k = 0; k < l.length; k++) {
+        const gi = off + k;
+        if (gi >= Math.floor(this.shown)) break;
+        const hot = ks >= 0 && gi >= ks && gi < ke;
+        drawText(ctx, l[k], tx + k * 12, SPEECH.y + 12 + i * 17, { scale: 2, color: hot ? '#c06a00' : COL.ink });
+      }
+      off += l.length + 1;
     });
 
     // feedback and hint
     let y = 334;
     if (this.msg) y += drawWrapped(ctx, this.msg, 12, y, W - 24, { color: COL.cream });
-    if (this.hintOn && ph.hint && this.state !== 'win') drawWrapped(ctx, 'HINT: ' + ph.hint, 12, y + 2, W - 24, { color: COL.gold });
+    if (this.hintOn && this.state !== 'win') drawWrapped(ctx, WRONG_TIP, 12, y + 2, W - 24, { color: COL.gold });
 
     // move buttons
     const active = this.state === 'choose';
@@ -216,8 +237,11 @@ export const battleScene = {
       const x = 4 + i * SLOT + (SLOT - 52) / 2, down = this.pressed === i && this.pressT > 0;
       ctx.globalAlpha = active ? 1 : 0.45;
       ctx.drawImage(img('town/ui/btn_' + m + (down ? '_1' : '_0')), x, BTN_Y + (down ? 2 : 0));
-      const cost = MOVES[m].cost;
-      drawText(ctx, m === 'nod' ? '+1' : '-' + cost, x + 49, BTN_Y + 3, { align: 'right', color: m === 'nod' ? COL.green : COL.gold, shadow: COL.ink });
+      if (m === 'nod') drawText(ctx, '+1', x + 49, BTN_Y + 3, { align: 'right', color: COL.green, shadow: COL.ink });
+      if (this.lastMove === m && this.ph.special !== 'nan' && active) {
+        ctx.fillStyle = 'rgba(36,30,48,.6)'; ctx.fillRect(x, BTN_Y, 52, 52);
+        drawText(ctx, 'USED', x + 26, BTN_Y + 22, { align: 'center', color: COL.cream, shadow: COL.ink });
+      }
       const label = ph.labels[m] || MOVES[m].label;
       wrapText(label, SLOT, 1).forEach((l, k) => drawText(ctx, l, 4 + i * SLOT + SLOT / 2, BTN_Y + 58 + k * 9, { align: 'center', color: ph.labels[m] ? COL.gold : COL.cream }));
       ctx.globalAlpha = 1;

@@ -1,154 +1,192 @@
 // All the tuning numbers and words live here. Characters are archetypes, nobody is a villain.
+//
+// How a fight works: every line they say is a small puzzle. One word in it (the "key", shown in
+// gold) tells you which move they need right now. Right move = big damage and a happy reply.
+// Wrong move = a grumpy reply, a tiny dent and it costs patience. Repeating your last move does nothing.
 
 // ---- Balance (tweak freely) ----
 export const BALANCE = {
-  annoy: 20,          // default annoyance each relative starts with
-  big: 6,             // damage when you hit their weakness
-  small: 2,           // damage for any other move
-  tiny: 1,            // damage for Nod And Smile on a non-weakness
+  annoy: 24,          // annoyance each relative starts with
+  big: 7,             // damage for the move their line asks for
+  small: 1,           // damage for any other move
+  wrongCost: 1,       // patience lost for a wrong move (or a repeat)
   drain: 1,           // patience lost when they speak...
   drainEvery: 2,      // ...on every Nth turn (their opener always counts)
-  winRegen: 4,        // patience gained when someone joins the car
+  winRegen: 2,        // patience gained when someone joins the car
   lossRefill: 5,      // patience after losing a star
   bonusPatience: 1,   // what Nod And Smile restores
 };
 
 // ---- The five moves, in button order ----
 export const MOVES = {
-  subject: { label: 'Loudly Change Subject', cost: 1 },
-  cuppa:   { label: 'Offer A Cuppa',          cost: 1 },
-  nod:     { label: 'Nod And Smile',          cost: 0 },
-  kai:     { label: 'Pass The Kai',           cost: 1 },
-  radio:   { label: 'Turn Up The Radio',      cost: 1 },
+  subject: { label: 'Loudly Change Subject' },
+  cuppa:   { label: 'Offer A Cuppa' },
+  nod:     { label: 'Nod And Smile' },
+  kai:     { label: 'Pass The Kai' },
+  radio:   { label: 'Turn Up The Radio' },
 };
 export const MOVE_ORDER = ['subject', 'cuppa', 'nod', 'kai', 'radio'];
 
-// ---- The cast, in the order they appear in the HUD ----
-// weak: the move that does big damage. labels: button text overrides for that person.
+// Line format: [text, wantedMove, keyWord (shown gold), their happy reply, speaker (dinner only)]
+// miss: what they say when you pick the wrong move. labels: button text overrides for that person.
 export const WHANAU = {
   uncle: {
-    key: 'uncle', name: 'Uncle With Opinions', weak: 'subject',
-    opener: "I'm not being funny, but...",
+    key: 'uncle', name: 'Uncle With Opinions', labels: { subject: 'Loudly Change Subject' },
+    opener: ["I'm not being funny, but...", 'subject', null, "Fine. Fine! Let's talk footy."],
     lines: [
-      'Who thought a roundabout was a good idea?',
-      'Parking in this town is a crime. A crime!',
-      'That cone has been there since June.',
-      "Kids these days don't even indicate.",
-      "I'm just saying, a left turn is a left turn.",
+      ['That roundabout was designed by a madman.', 'subject', 'roundabout', 'Madman, yes. Anyway. Did you see the cricket?'],
+      ['In my day we had ONE road. One.', 'nod', 'my day', 'Exactly! Finally, someone who gets it.'],
+      ['Parking in this town is a crime. A crime!', 'subject', 'crime', 'Alright alright, I can take a hint.'],
+      ["I'm parched just thinking about the council.", 'cuppa', 'parched', 'Milk, no sugar. Bless you.'],
+      ["Hungry work, complaining. Any snacks?", 'kai', 'snacks', 'Mince pie? Do not mind if I do.'],
+      ["It's too quiet in here. Makes a man think.", 'radio', 'quiet', "Is that the cricket? Turn it up!"],
+      ['I said to the mayor, I said, listen mate.', 'nod', 'listen', 'And he DID listen. Eventually.'],
     ],
-    hint: 'He is winding up. Drown him out with a brand new subject...',
+    miss: ["That isn't even related!", 'Hang on, I was mid point.', "Don't interrupt a man with opinions."],
   },
   mil: {
-    key: 'mil', name: 'Mother In Law', weak: 'cuppa',
-    opener: "You've filled out!",
+    key: 'mil', name: 'Mother In Law', labels: {},
+    opener: ["You've filled out!", 'subject', null, 'Oh! Yes! Lovely weather for it.'],
     lines: [
-      'Have you eaten? You look like you have not.',
-      'I only say it because I love you, darling.',
-      'Is that the same jumper as last year?',
-      'You drive so carefully, bless you.',
-      'Pop the kettle on when we get there.',
+      ['You look tired, darling. Sleeping at all?', 'cuppa', 'tired', 'A cuppa! You do spoil me.'],
+      ['I made a casserole. Just in case.', 'kai', 'casserole', 'Take two! There is a third in the freezer.'],
+      ['That jumper. New? Old? Hard to say.', 'nod', 'jumper', 'I knew you would agree with me.'],
+      ["It's so quiet in this car, darling.", 'radio', 'quiet', 'Ooh, Christmas songs! Turn it UP.'],
+      ['So when are you two having kids?', 'subject', 'kids', 'Oh. Yes. The weather. Lovely.'],
+      ["I'm only saying because I care.", 'nod', 'care', 'I do. I really, really do.'],
+      ["I'm gasping for a brew, darling.", 'cuppa', 'gasping', 'Oh, one sugar. Two. Make it three.'],
     ],
-    hint: 'She keeps eyeing a kettle. They look like they could use a cuppa...',
+    miss: ["You're not listening, darling.", "That's not what I meant at all.", 'Well! I never.'],
   },
   cuzzie: {
-    key: 'cuzzie', name: 'Cuzzie', weak: 'kai', labels: { kai: 'Promise Maccas Later' },
-    opener: 'Are we getting Maccas?',
+    key: 'cuzzie', name: 'Cuzzie', labels: { kai: 'Promise Maccas Later' },
+    opener: ['Are we getting Maccas?', 'kai', null, 'Later! Pinky promise. Yes!'],
     lines: [
-      'Just a quick drive thru. Nobody will know.',
-      'I can taste the nuggets already.',
-      'Do they still do the apple pies?',
-      "I'm not hungry. I'm just saying Maccas.",
-      'Left at the golden arches. Left!',
+      ["Bro I'm literally starving.", 'kai', 'starving', "Maccas later? Bro. You're the best."],
+      ['This car needs better tunes.', 'radio', 'tunes', 'BANGER. Turn it up, cuz.'],
+      ['So like, are you coming to my gig?', 'nod', 'gig', "Sick. You're my number one fan."],
+      ["It's freezing. Got anything hot?", 'cuppa', 'hot', 'Cheers cuz. Warm hands, warm heart.'],
+      ['Can I tell you what my ex did?', 'subject', 'ex', 'Yeah nah, you are right. Moving on.'],
+      ['Drive thru. Two minutes. Please.', 'kai', 'Drive thru', 'Nuggets later. I can wait. Barely.'],
     ],
-    hint: 'Cuzzie only thinks about food. Promise something tasty...',
+    miss: ['Nah, not that, cuz.', 'Bro. Maccas. Focus.', 'I will allow it. But no.'],
   },
   nan: {
-    key: 'nan', name: 'Nan', weak: 'nod', special: 'nan', labels: { nod: 'Yes Nan' },
-    opener: 'Yes dear, now where was I?',
+    key: 'nan', name: 'Nan', special: 'nan', labels: { nod: 'Yes Nan' },
+    opener: ['Yes dear, now where was I?'],
     lines: [
-      'Your grandfather and the tram. What a day.',
-      'It was a Tuesday. Or a Thursday.',
-      'And then the man from the council arrived.',
-      'I told him straight: not in my garden.',
-      'Which reminds me of the time with the ham.',
+      ['Your grandfather and the tram. What a day.'],
+      ['It was a Tuesday. Or a Thursday. A day.'],
+      ['And then the man from the council arrived.'],
+      ['I told him straight: not in my garden.'],
+      ['Which reminds me of the time with the ham.'],
     ],
-    hint: 'Nobody beats Nan. Nod, smile and see the story out.',
+    miss: ['Pardon, dear?', 'Speak up, I left my ears at home.', 'Is that the vicar?'],
   },
   dad: {
-    key: 'dad', name: 'Dad With Dad Jokes', weak: 'radio', labels: { radio: 'Groan Loudly' },
-    opener: "Hi hungry, I'm Dad.",
+    key: 'dad', name: 'Dad With Dad Jokes', labels: { radio: 'Groan Loudly' },
+    opener: ["Hi hungry, I'm Dad.", 'radio', null, 'Ha! Tough crowd. I will be here all week.'],
     lines: [
-      'I used to be a banker, but I lost interest.',
-      'Why was the scarecrow promoted? Outstanding.',
-      'I would tell a construction joke, but...',
-      'What do you call cheese that is not yours?',
-      'Nacho cheese! Get it? Nacho!',
+      ['I used to hate facial hair, but it grew on me.', 'radio', 'grew on me', 'Worth it. Worth every groan.'],
+      ['I could eat a horse. Or a hotdog.', 'kai', 'eat', 'Hotdog it is. Do not tell your mother.'],
+      ['Do you KNOW your tyre pressure? Do you?', 'subject', 'tyre pressure', 'Never mind. Nobody ever knows.'],
+      ['Ah, I am tuckered out. Where is the kettle?', 'cuppa', 'kettle', 'Cheers. Dad needs a sit.'],
+      ['Did you see my new shed? Eh? EH?', 'nod', 'shed', 'Thanks mate. It has shelves.'],
+      ['What do you call a fish with no eyes? A fsh.', 'radio', 'fsh', 'He is crying with laughter. Alone.'],
     ],
-    hint: 'Only one thing stops a dad joke. A really loud groan...',
+    miss: ['Not even a chuckle?', 'Tough crowd.', 'Dad jokes are an art, you know.'],
   },
   auntie: {
-    key: 'auntie', name: 'Auntie With Too Much Kai', weak: 'kai',
-    opener: 'Take a plate, take two.',
+    key: 'auntie', name: 'Auntie With Too Much Kai', labels: {},
+    opener: ['Take a plate, take two.', 'kai', null, 'Good. Now take a second plate.'],
     lines: [
-      "There's pavlova, trifle and a little ham.",
-      'You are not leaving without a container.',
-      'I made too much. I always make too much.',
-      'Just a small plate. A small plate. Sit.',
-      'Have you tried the sausage rolls yet?',
+      ["You're all skin and bone! Eat something.", 'kai', 'Eat', 'Seconds! And a container for later.'],
+      ['I bake when I am worried, you know.', 'nod', 'worried', 'You are such a good listener.'],
+      ['Who is for a brew? I have three kinds.', 'cuppa', 'brew', 'Earl Grey! Lovely. Biscuit with that?'],
+      ["It's so quiet. Let me put the radio on.", 'radio', 'radio', 'Oh, that is lovely. Is that Bublé?'],
+      ['Did you hear what happened with Marjorie?', 'subject', 'Marjorie', 'Right. Right. Not my business. Pavlova?'],
+      ["Sit, sit, you'll love this trifle.", 'kai', 'trifle', 'Aren\'t you a darling. More custard.'],
     ],
-    hint: 'She will not stop until someone takes a plate...',
+    miss: ['No no, take a plate.', 'Lovely dear, but have you eaten?', 'Not even a sausage roll?'],
   },
   niece: {
-    key: 'niece', name: 'Niece In A Tutu', weak: 'radio',
-    opener: 'Can I put my music on?',
+    key: 'niece', name: 'Niece In A Tutu', labels: {},
+    opener: ['Can I put my music on?', 'radio', null, 'YES. Chorus incoming. Hold on.'],
     lines: [
-      "It's only my one song. On repeat.",
-      'I am practising my routine back here.',
-      'Can you go faster? It matches the tempo.',
-      'Do you have an aux cord? Please? Please?',
-      'This is the best bit! Wait for it. Wait.',
+      ["Can you go faster? My song is 120 beats.", 'radio', 'song', 'HIT THE CHORUS. Everyone sing.'],
+      ['Watch my routine! Watch! Watch!', 'nod', 'Watch', 'Did you see the spin? You saw the spin.'],
+      ['Why do grown ups talk about the weather?', 'subject', 'weather', 'Ooh, a tractor! Look! A tractor!'],
+      ["I'm thirsty. Is there hot chocolate?", 'cuppa', 'hot chocolate', 'With marshmallows? Best day ever.'],
+      ["I'm starving. Are there snacks?", 'kai', 'snacks', 'Yay. Crumbs on the seats. Sorry.'],
+      ['Do my tutu sparkles look dumb?', 'nod', 'sparkles', 'I KNEW it. Sparkly forever.'],
     ],
-    hint: 'She just wants her song. Turn it up...',
+    miss: ["That's not my song!", "You're boring me.", 'Uncle! They are not listening!'],
   },
   koro: {
-    key: 'koro', name: 'Koro With The One Story', weak: 'nod', labels: { nod: 'Ask About The Fishing' },
-    opener: 'Did I ever tell you about the fish?',
+    key: 'koro', name: 'Koro With The One Story', labels: { nod: 'Ask About The Fishing' },
+    opener: ['Did I ever tell you about the fish?', 'nod', null, 'Forty minutes I fought that thing!'],
     lines: [
-      'It was this big. No, bigger than that.',
-      'Forty minutes I fought that thing.',
-      "Your uncle was there. He'll tell you.",
-      'I still have the photo somewhere.',
-      'Best fishing trip of my life, that one.',
+      ['It was THIS big. No, bigger than that.', 'nod', 'THIS big', 'Bigger! You get it. Nobody else does.'],
+      ["Been up since four. Throat's dry as.", 'cuppa', 'Throat', 'Black, one sugar. You are a good one.'],
+      ['Smoked fish. My own recipe, that.', 'kai', 'Smoked fish', 'Try the skin. Best bit, the skin.'],
+      ['Your uncle thinks he can fish. Ha!', 'subject', 'uncle', 'Anyway. Weather is turning.'],
+      ['Quiet day on the water. Peaceful.', 'radio', 'Quiet', 'Is that the Hollies? Turn it up.'],
+      ['And then the line went tight...', 'nod', 'tight', 'TIGHT. You were there. You felt it.'],
     ],
-    hint: 'Koro lights up when you ask about the fishing...',
+    miss: ['Not that. The fish!', 'Eh? Speak up.', 'Where was I? The fish.'],
   },
   nephew: {
-    key: 'nephew', name: 'Nephew With The Cards', weak: 'kai', labels: { kai: 'Offer To Swap Cards' },
-    opener: 'Do you want to swap cards?',
+    key: 'nephew', name: 'Nephew With The Cards', labels: { kai: 'Offer To Swap Cards' },
+    opener: ['Do you want to swap cards?', 'kai', null, 'Deal! No takebacks!'],
     lines: [
-      'I have two shiny ones. Two!',
-      'This one is a holo. It is basically rare.',
-      "I'll swap you a common for your sandwich.",
-      'A fair trade, honest. Mostly fair.',
-      'Do you have any with a dragon on them?',
+      ["I'll swap you my dragon for a snack.", 'kai', 'snack', 'Deal! Best trade of my life.'],
+      ['Look at this holo! LOOK at it.', 'nod', 'holo', 'I know right? Worth like a million.'],
+      ['Can I tell you every card in my deck?', 'subject', 'every card', 'Oh. Okay. Do you like dinosaurs?'],
+      ['My hands are cold. Cold cold.', 'cuppa', 'cold', 'Warm cup. Warm hands. Thanks!'],
+      ["I'm making up a song about my cards.", 'radio', 'song', 'It has a chorus! Turn it up!'],
+      ["This one's worth, like, forty bucks.", 'nod', 'forty bucks', 'You get me. Nobody else gets me.'],
     ],
-    hint: 'He wants to trade. Offer a swap...',
+    miss: ["That's not a trade.", "You're not even looking at my cards.", 'Hmm. No.'],
   },
 };
 export const KEYS = Object.keys(WHANAU);
 
-// ---- Christmas dinner: three phases, each needs a different move ----
+// ---- Christmas dinner: three courses. Different relatives chime in, each needs a different move ----
 export const DINNER = {
   name: 'Christmas Dinner',
   phases: [
-    { weak: 'subject', annoy: 12, opener: 'Everyone talks at once. Nobody is listening!',
-      hint: 'Too many voices. Someone has to change the subject, loudly.',
-      lines: ['Pass the salt!', 'Who moved my chair?', 'Is that the cricket on?', 'Speak up, I cannot hear!'] },
-    { weak: 'kai', annoy: 12, opener: 'Grace has gone on a long time. The food is cooling!',
-      hint: 'The food is going cold. Get it moving around the table.',
-      lines: ['Is anyone going to carve?', 'The gravy boat is empty!', 'Save me some ham!', 'Pass the pavlova this way!'] },
-    { weak: 'radio', annoy: 12, opener: 'Who is doing the dishes? Anyone? Anyone?',
-      hint: 'Nobody wants dishes. Turn up the music and get everyone up!',
-      lines: ['I did them last year!', 'I have a sore knee.', "I'll dry if someone washes.", 'Is there more trifle?'] },
+    {
+      annoy: 18, opener: ['Everyone talks at once. Nobody is listening!', 'subject', null, 'Quieter now. One conversation at a time.', null],
+      lines: [
+        ['And ANOTHER thing about the parking...', 'subject', 'parking', 'Fine. Footy. I can talk footy.', 'uncle'],
+        ['Is everyone eating enough? Anyone?', 'kai', 'eating', 'Oh, lovely. You are eating.', 'mil'],
+        ['Can we have music? This is boring.', 'radio', 'music', 'YES. Everyone dance!', 'niece'],
+        ['Did I mention the fish? The BIG one?', 'nod', 'fish', 'You were listening. Beautiful.', 'koro'],
+        ['Is that tea I smell, dear?', 'cuppa', 'tea', 'Two sugars. You are a good one.', 'nan'],
+        ['Listen, can I tell you about my gig?', 'nod', 'gig', 'Sick. Best audience ever.', 'cuzzie'],
+      ],
+    },
+    {
+      annoy: 18, opener: ['Grace goes on and on. The food is cooling!', 'kai', null, 'Plates are moving. Amen!', null],
+      lines: [
+        ['Is the turkey nervous? It is stuffed.', 'radio', 'stuffed', 'Groaned! He is delighted.', 'dad'],
+        ['There is more trifle. There is ALWAYS more.', 'kai', 'trifle', 'Seconds for all. Containers too.', 'auntie'],
+        ['Check out my new holo card!', 'nod', 'holo', 'Worth a million. He knows.', 'nephew'],
+        ['These crackers are a scandal. A SCANDAL.', 'subject', 'scandal', 'Hat on. Scandal forgotten.', 'uncle'],
+        ['My throat is parched, darling.', 'cuppa', 'parched', 'Tea for the table!', 'mil'],
+        ['I am so over this ham. Maccas?', 'subject', 'Maccas', 'No Maccas. Pavlova instead!', 'cuzzie'],
+      ],
+    },
+    {
+      annoy: 18, opener: ['Who is doing the dishes? Anyone? Anyone?', 'radio', null, 'Music on. Suddenly everyone is helping.', null],
+      lines: [
+        ['Who wants to dry? I will supervise.', 'subject', 'supervise', 'Nobody heard. Perfect.', 'dad'],
+        ['I did the dishes last year!', 'nod', 'last year', 'Fair. She is right. She did.', 'niece'],
+        ['Sore knee. Need a hot drink for it.', 'cuppa', 'hot drink', 'Warm. Settled. Knee fine now.', 'koro'],
+        ['Take leftovers! Take them ALL!', 'kai', 'leftovers', 'Containers handed out. Victory.', 'auntie'],
+        ['It is very, very quiet, isn\'t it?', 'radio', 'quiet', 'Nan taps her foot. Nan!', 'nan'],
+        ['In MY day the dishes did themselves.', 'nod', 'my day', 'Vindicated. He carries two plates.', 'uncle'],
+      ],
+    },
   ],
 };

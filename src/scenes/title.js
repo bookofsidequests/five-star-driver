@@ -14,6 +14,7 @@ const SOUND = { x: 44, y: 410, w: 90, h: 24 };
 const HELP = { x: 154, y: 410, w: 90, h: 24 };
 
 export const titleScene = {
+  fullHeight: true,
   enter() {
     input.hidden = false;
     input.value = state.name || loadName();

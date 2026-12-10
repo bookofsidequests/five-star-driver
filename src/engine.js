@@ -1,7 +1,9 @@
 // Shared engine: canvas, scene switching with fades, pointer input, canvas scaling.
 import { img } from './assets.js';
 
-export const W = 288, H = 512;
+// Width is fixed. Height stretches (512 to 640) to match the phone, so the map fills tall screens.
+export const W = 288, BASE_H = 512;
+export let H = 512;
 export const canvas = document.getElementById('game');
 export const ctx = canvas.getContext('2d');
 ctx.imageSmoothingEnabled = false;
@@ -36,9 +38,11 @@ function applySwitch() {
 }
 
 // ---- Pointer input, converted to canvas pixels ----
+// Scenes laid out for 288x512 are centred when the canvas is taller. Scenes with fullHeight use all of it.
+const offY = () => (game.scene && !game.scene.fullHeight) ? (H - BASE_H) >> 1 : 0;
 function toCanvas(e) {
   const r = canvas.getBoundingClientRect();
-  return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height];
+  return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height - offY()];
 }
 const busy = () => game.fadeDir !== 0 || game.pending;
 
@@ -65,12 +69,13 @@ canvas.addEventListener('pointerup', up);
 canvas.addEventListener('pointercancel', up);
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 
-// ---- Scaling: fit the 288x512 canvas to the window, whole device pixels where possible ----
+// ---- Scaling: fill the window. Height adapts to the screen shape, scale is an exact fit. ----
 const stage = document.getElementById('stage');
 export function resize() {
-  const dpr = window.devicePixelRatio || 1;
-  const fit = Math.min(window.innerWidth / W, window.innerHeight / H);
-  const s = Math.max(1 / dpr, Math.floor(fit * dpr) / dpr) || fit;
+  const aspect = window.innerWidth / window.innerHeight;
+  const h = Math.max(BASE_H, Math.min(640, Math.round(W / aspect / 2) * 2));
+  if (h !== H) { H = h; canvas.height = H; ctx.imageSmoothingEnabled = false; }
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
   stage.style.width = W * s + 'px';
   stage.style.height = H * s + 'px';
   stage.style.setProperty('--s', s);
@@ -97,7 +102,10 @@ export function start(firstScene) {
     if (game.scene) {
       game.scene.update && game.scene.update(dt);
       ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = '#241e30'; ctx.fillRect(0, 0, W, H);
+      ctx.save(); ctx.translate(0, offY());
       game.scene.draw(ctx);
+      ctx.restore();
     }
     if (game.overlay) game.overlay.draw(ctx);
     if (game.fade > 0) {

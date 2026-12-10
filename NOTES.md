@@ -12,14 +12,11 @@
 - `src/assetlist.js` is generated from the `assets/` folder because `manifest_all.json` only has filename patterns for some sprites. Regenerate it if art is added.
 - Houses always face south, so each one sits just north of a road and its door tile is the road tile below it. Parking on a door tile (end of a drive) starts the pickup, driving through does not.
 - The Bridge of Remembrance sprite faces the viewer, so it spans a north-south road, drawn over the car so the car passes under it.
-- Patience is one shared pool (not per fight), so golf refills matter. Numbers are in `src/data/whanau.js` under `BALANCE` and `MOVES`:
-  - Move costs are 1, 1, 0, 1, 1 (subject, cuppa, nod, kai, radio). Nod And Smile restores 1.
-  - A relative only drains patience on their opener and every second line (`drainEvery`), otherwise 4 to 6 turns would burn far more than the pool can pay for.
-  - Each win gives back 4 patience. Losing a star refills to 5.
-  - A fight with one wrong guess then three weakness hits takes 4 turns. Random button mashing takes 6 to 10.
-- Weakness hits do 6 damage, everything else 2 (Nod And Smile 1). Annoyance starts at 20.
+- Battles are line-reading puzzles, not one button each. Every line they say asks for one move, and the key word is shown in gold ("tired" or "kettle" means cuppa, "starving" means kai, "quiet" means radio, rants mean change subject, stories and "watch this" mean nod). Right move: 7 damage and a happy reply. Wrong move: 1 damage, a grumpy reply and 1 patience. Repeating your last move does nothing and costs 1 patience. The next line is never one that asks for the move you just used.
+- Patience is one shared pool (not per fight), so golf refills matter. All numbers are in `src/data/whanau.js` under `BALANCE`. They drain 1 on their opener and every second turn, each win gives back 2. Perfect play takes 4 turns and keeps patience full, button mashing takes 10 to 19 turns and loses stars.
 - Nan cannot be beaten. Her bar is "STORY": only Nod And Smile moves it (4 nods), and the first nod gives a bonus star if you are under 5.
-- Koro's weakness is Nod And Smile (button text "Ask About The Fishing"). Nephew and Cuzzie use Pass The Kai (text "Offer To Swap Cards", "Promise Maccas Later"). Dad uses Turn Up The Radio (text "Groan Loudly").
+- Dinner has three courses of 18 annoyance (3 right answers each). Different relatives chime in with their own tagged lines, so all five moves come up.
+- The canvas width is fixed at 288 and the height stretches from 512 to 640 to match the phone, with an exact fit scale. The map and title use the full height, battle, golf and certificate are centred.
 - Game over restores the state from the last pickup or golf hole, with at least 3 stars and full patience. Losing at dinner restarts at the dinner hall door.
 - Golf: drag can start anywhere (not only on the ball), the shot goes opposite to the drag. After 9 strokes the ball is picked up.
 - Fonts: built in 5x7 bitmap font, upper case only (all text is shown in capitals).

@@ -1,5 +1,6 @@
 // Small drawing helpers shared by scenes: panels, buttons, stars, patience meter, head icons.
 import { img } from './assets.js';
+import { H } from './engine.js';
 import { drawText, textWidth } from './font.js';
 import { MAX_PATIENCE } from './state.js';
 
@@ -62,6 +63,6 @@ export function textButton(ctx, r, label, opts = {}) {
 }
 
 /** Dim the screen behind an overlay. */
-export function dim(ctx, a = 0.6) { ctx.fillStyle = `rgba(36,30,48,${a})`; ctx.fillRect(0, 0, 288, 512); }
+export function dim(ctx, a = 0.6) { ctx.fillStyle = `rgba(36,30,48,${a})`; ctx.fillRect(0, -64, 288, H + 128); }
 
 export { drawText, textWidth };
