@@ -24,3 +24,9 @@
 - Golf: drag can start anywhere (not only on the ball), the shot goes opposite to the drag. After 9 strokes the ball is picked up.
 - Fonts: built in 5x7 bitmap font, upper case only (all text is shown in capitals).
 - Pointer events only, no keyboard needed (Enter in the name box starts the game).
+
+## Layer 6 (polish)
+- Sound is off until toggled (title screen or map HUD). WebAudio beeps only, no audio files. The toggle is not on the battle or golf screens, the choice carries over.
+- Fades between scenes, loading bar, How to play overlay (title and map), web manifest with icons (car sprite at integer scale on the dark background), favicon, mobile meta tags, no pull to refresh or double tap zoom.
+- `sw.js` is a network first service worker so the game reopens offline after one visit.
+- Add `?debug` to the URL to expose `window.fsd` (game, state) for testing.
