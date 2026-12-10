@@ -34,7 +34,7 @@ export const MOVE_ORDER = ['subject', 'cuppa', 'nod', 'kai', 'radio'];
 export const WHANAU = {
   uncle: {
     key: 'uncle', name: 'Uncle With Opinions', labels: { subject: 'Loudly Change Subject' },
-    opener: ["I'm not being funny, but...", 'subject', null, "Fine. Fine! Let's talk footy."],
+    opener: ["I'm not being funny, but...", 'subject', 'not being funny', "Fine. Fine! Let's talk footy."],
     lines: [
       ['That roundabout was designed by a madman.', 'subject', 'roundabout', 'Madman, yes. Anyway. Did you see the cricket?'],
       ['In my day we had ONE road. One.', 'nod', 'my day', 'Exactly! Finally, someone who gets it.'],
@@ -48,7 +48,7 @@ export const WHANAU = {
   },
   mil: {
     key: 'mil', name: 'Mother In Law', labels: {},
-    opener: ["You've filled out!", 'subject', null, 'Oh! Yes! Lovely weather for it.'],
+    opener: ["You've filled out!", 'subject', 'filled out', 'Oh! Yes! Lovely weather for it.'],
     lines: [
       ['You look tired, darling. Sleeping at all?', 'cuppa', 'tired', 'A cuppa! You do spoil me.'],
       ['I made a casserole. Just in case.', 'kai', 'casserole', 'Take two! There is a third in the freezer.'],
@@ -62,7 +62,7 @@ export const WHANAU = {
   },
   cuzzie: {
     key: 'cuzzie', name: 'Cuzzie', labels: { kai: 'Promise Maccas Later' },
-    opener: ['Are we getting Maccas?', 'kai', null, 'Later! Pinky promise. Yes!'],
+    opener: ['Are we getting Maccas?', 'kai', 'Maccas', 'Later! Pinky promise. Yes!'],
     lines: [
       ["Bro I'm literally starving.", 'kai', 'starving', "Maccas later? Bro. You're the best."],
       ['This car needs better tunes.', 'radio', 'tunes', 'BANGER. Turn it up, cuz.'],
@@ -87,7 +87,7 @@ export const WHANAU = {
   },
   dad: {
     key: 'dad', name: 'Dad With Dad Jokes', labels: { radio: 'Groan Loudly' },
-    opener: ["Hi hungry, I'm Dad.", 'radio', null, 'Ha! Tough crowd. I will be here all week.'],
+    opener: ["Hi hungry, I'm Dad.", 'radio', "I'm Dad", 'Ha! Tough crowd. I will be here all week.'],
     lines: [
       ['I used to hate facial hair, but it grew on me.', 'radio', 'grew on me', 'Worth it. Worth every groan.'],
       ['I could eat a horse. Or a hotdog.', 'kai', 'eat', 'Hotdog it is. Do not tell your mother.'],
@@ -100,7 +100,7 @@ export const WHANAU = {
   },
   auntie: {
     key: 'auntie', name: 'Auntie With Too Much Kai', labels: {},
-    opener: ['Take a plate, take two.', 'kai', null, 'Good. Now take a second plate.'],
+    opener: ['Take a plate, take two.', 'kai', 'plate', 'Good. Now take a second plate.'],
     lines: [
       ["You're all skin and bone! Eat something.", 'kai', 'Eat', 'Seconds! And a container for later.'],
       ['I bake when I am worried, you know.', 'nod', 'worried', 'You are such a good listener.'],
@@ -113,7 +113,7 @@ export const WHANAU = {
   },
   niece: {
     key: 'niece', name: 'Niece In A Tutu', labels: {},
-    opener: ['Can I put my music on?', 'radio', null, 'YES. Chorus incoming. Hold on.'],
+    opener: ['Can I put my music on?', 'radio', 'music', 'YES. Chorus incoming. Hold on.'],
     lines: [
       ["Can you go faster? My song is 120 beats.", 'radio', 'song', 'HIT THE CHORUS. Everyone sing.'],
       ['Watch my routine! Watch! Watch!', 'nod', 'Watch', 'Did you see the spin? You saw the spin.'],
@@ -126,7 +126,7 @@ export const WHANAU = {
   },
   koro: {
     key: 'koro', name: 'Koro With The One Story', labels: { nod: 'Ask About The Fishing' },
-    opener: ['Did I ever tell you about the fish?', 'nod', null, 'Forty minutes I fought that thing!'],
+    opener: ['Did I ever tell you about the fish?', 'nod', 'fish', 'Forty minutes I fought that thing!'],
     lines: [
       ['It was THIS big. No, bigger than that.', 'nod', 'THIS big', 'Bigger! You get it. Nobody else does.'],
       ["Been up since four. Throat's dry as.", 'cuppa', 'Throat', 'Black, one sugar. You are a good one.'],
@@ -139,7 +139,7 @@ export const WHANAU = {
   },
   nephew: {
     key: 'nephew', name: 'Nephew With The Cards', labels: { kai: 'Offer To Swap Cards' },
-    opener: ['Do you want to swap cards?', 'kai', null, 'Deal! No takebacks!'],
+    opener: ['Do you want to swap cards?', 'kai', 'swap cards', 'Deal! No takebacks!'],
     lines: [
       ["I'll swap you my dragon for a snack.", 'kai', 'snack', 'Deal! Best trade of my life.'],
       ['Look at this holo! LOOK at it.', 'nod', 'holo', 'I know right? Worth like a million.'],
@@ -158,7 +158,7 @@ export const DINNER = {
   name: 'Christmas Dinner',
   phases: [
     {
-      annoy: 18, opener: ['Everyone talks at once. Nobody is listening!', 'subject', null, 'Quieter now. One conversation at a time.', null],
+      annoy: 18, opener: ['Everyone talks at once. Nobody is listening!', 'subject', 'talks at once', 'Quieter now. One conversation at a time.', null],
       lines: [
         ['And ANOTHER thing about the parking...', 'subject', 'parking', 'Fine. Footy. I can talk footy.', 'uncle'],
         ['Is everyone eating enough? Anyone?', 'kai', 'eating', 'Oh, lovely. You are eating.', 'mil'],
@@ -169,7 +169,7 @@ export const DINNER = {
       ],
     },
     {
-      annoy: 18, opener: ['Grace goes on and on. The food is cooling!', 'kai', null, 'Plates are moving. Amen!', null],
+      annoy: 18, opener: ['Grace goes on and on. The food is cooling!', 'kai', 'food', 'Plates are moving. Amen!', null],
       lines: [
         ['Is the turkey nervous? It is stuffed.', 'radio', 'stuffed', 'Groaned! He is delighted.', 'dad'],
         ['There is more trifle. There is ALWAYS more.', 'kai', 'trifle', 'Seconds for all. Containers too.', 'auntie'],
@@ -180,7 +180,7 @@ export const DINNER = {
       ],
     },
     {
-      annoy: 18, opener: ['Who is doing the dishes? Anyone? Anyone?', 'radio', null, 'Music on. Suddenly everyone is helping.', null],
+      annoy: 18, opener: ['Who is doing the dishes? Anyone? Anyone?', 'radio', 'dishes', 'Music on. Suddenly everyone is helping.', null],
       lines: [
         ['Who wants to dry? I will supervise.', 'subject', 'supervise', 'Nobody heard. Perfect.', 'dad'],
         ['I did the dishes last year!', 'nod', 'last year', 'Fair. She is right. She did.', 'niece'],
