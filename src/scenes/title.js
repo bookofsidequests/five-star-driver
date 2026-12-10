@@ -7,6 +7,7 @@ import { sfx, isOn, setOn } from '../audio.js';
 import { textButton, inRect, COL } from '../ui.js';
 import { houses } from '../data/map.js';
 import { showHelp } from '../overlay.js';
+import { VERSION } from '../version.js';
 
 const input = document.getElementById('nameInput');
 const START = { x: 84, y: 346, w: 120, h: 30 };
@@ -79,6 +80,7 @@ export const titleScene = {
     textButton(ctx, START, 'START', { down: this.down === 'start', scale: 2 });
     textButton(ctx, SOUND, isOn() ? 'SOUND ON' : 'SOUND OFF', { down: this.down === 'sound', color: COL.cream });
     textButton(ctx, HELP, 'HOW TO PLAY', { down: this.down === 'help', color: COL.cream });
+    drawText(ctx, 'V' + VERSION, W - 6, H - 12, { align: 'right', color: COL.cream, shadow: COL.ink });
     drawText(ctx, 'ONE FINGER. TAP TO PLAY.', W / 2, 470, { align: 'center', color: COL.cream, shadow: COL.ink });
   },
 };

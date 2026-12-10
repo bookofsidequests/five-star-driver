@@ -26,4 +26,5 @@
 - Sound is off until toggled (title screen or map HUD). WebAudio beeps only, no audio files. The toggle is not on the battle or golf screens, the choice carries over.
 - Fades between scenes, loading bar, How to play overlay (title and map), web manifest with icons (car sprite at integer scale on the dark background), favicon, mobile meta tags, no pull to refresh or double tap zoom.
 - `sw.js` is a network first service worker so the game reopens offline after one visit.
+- Release steps: bump `VERSION` in `src/version.js` and `CACHE` in `sw.js` together.
 - Add `?debug` to the URL to expose `window.fsd` (game, state) for testing.
