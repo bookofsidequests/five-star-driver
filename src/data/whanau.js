@@ -6,8 +6,9 @@ export const BALANCE = {
   big: 6,             // damage when you hit their weakness
   small: 2,           // damage for any other move
   tiny: 1,            // damage for Nod And Smile on a non-weakness
-  drain: 1,           // patience lost every time they speak
-  winRegen: 5,        // patience gained when someone joins the car
+  drain: 1,           // patience lost when they speak...
+  drainEvery: 2,      // ...on every Nth turn (their opener always counts)
+  winRegen: 4,        // patience gained when someone joins the car
   lossRefill: 5,      // patience after losing a star
   bonusPatience: 1,   // what Nod And Smile restores
 };
@@ -18,7 +19,7 @@ export const MOVES = {
   cuppa:   { label: 'Offer A Cuppa',          cost: 1 },
   nod:     { label: 'Nod And Smile',          cost: 0 },
   kai:     { label: 'Pass The Kai',           cost: 1 },
-  radio:   { label: 'Turn Up The Radio',      cost: 2 },
+  radio:   { label: 'Turn Up The Radio',      cost: 1 },
 };
 export const MOVE_ORDER = ['subject', 'cuppa', 'nod', 'kai', 'radio'];
 

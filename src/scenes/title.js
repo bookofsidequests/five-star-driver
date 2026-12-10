@@ -36,6 +36,7 @@ export const titleScene = {
   },
 
   onDown(x, y) {
+    input.blur();                                  // close the phone keyboard when tapping the canvas
     for (const [r, id] of [[START, 'start'], [SOUND, 'sound'], [HELP, 'help']]) {
       if (inRect(r, x, y)) { this.down = id; sfx('tap'); return; }
     }
@@ -55,6 +56,7 @@ export const titleScene = {
   },
 
   draw(ctx) {
+    input.style.visibility = game.overlay ? 'hidden' : 'visible';
     // sky, hills, grass, road
     ctx.fillStyle = '#9cd4f0'; ctx.fillRect(0, 0, W, H);
     ctx.drawImage(img('town/backdrops/port_hills'), -48, 140);

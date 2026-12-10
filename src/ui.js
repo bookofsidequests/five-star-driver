@@ -30,9 +30,26 @@ export function patienceMeter(ctx, x, y, value) {
     ctx.drawImage(img(i < value ? 'town/ui/patience_seg_full' : 'town/ui/patience_seg_empty'), x + 17 + i * 11, y + 5);
 }
 
-/** Head icon cropped from a relative's map sprite. */
+// Head icons are cropped from the map sprites. The crop box is found once per sprite:
+// it starts at the top-most opaque row and is centred on the head.
+const headBox = {};
+function findHead(key) {
+  const im = img('whanau/' + key + '_map');
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+  const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height).data;
+  let top = 0;
+  outer: for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 0) { top = y; break outer; }
+  let minX = c.width, maxX = 0;
+  for (let y = top; y < top + 8; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 0) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); }
+  const cx = Math.round((minX + maxX) / 2);
+  return { sx: Math.max(0, Math.min(c.width - 24, cx - 12)), sy: Math.max(0, top - 1) };
+}
+
+/** 24x24 head icon of a relative. */
 export function head(ctx, key, x, y) {
-  ctx.drawImage(img('whanau/' + key + '_map'), 8, 0, 24, 24, x, y, 24, 24);
+  const b = headBox[key] || (headBox[key] = findHead(key));
+  ctx.drawImage(img('whanau/' + key + '_map'), b.sx, b.sy, 24, 24, x, y, 24, 24);
 }
 
 /** Chunky pixel button with a text label. */

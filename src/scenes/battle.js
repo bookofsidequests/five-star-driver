@@ -64,7 +64,7 @@ export const battleScene = {
   /** They say a line and lose you some patience. */
   speak(text, who) {
     this.line = text; this.who = who; this.shown = 0; this.state = 'speaking'; this.wait = 0;
-    addPatience(-B.drain);
+    if (this.turn % B.drainEvery === 0) addPatience(-B.drain);
     if (state.patience <= 0) this.loseStar();
   },
 
@@ -119,7 +119,7 @@ export const battleScene = {
   finishPhase() {
     sfx('star');
     if (this.fight.dinner && this.phaseIdx < this.fight.phases.length - 1) {
-      addPatience(1);
+      addPatience(2);
       this.phaseIdx++;
       this.beginPhase();
       this.msg = 'Course cleared! On to course ' + (this.phaseIdx + 1) + '.';
@@ -178,7 +178,8 @@ export const battleScene = {
       ctx.drawImage(c, 104 + sx, 232 - c.height + bounce);
     }
     // name tag
-    drawText(ctx, this.fight.name, 6, 40, { color: COL.cream, shadow: COL.ink });
+    ctx.fillStyle = 'rgba(36,30,48,.75)'; ctx.fillRect(0, 34, 10 + this.fight.name.length * 6, 14);
+    drawText(ctx, this.fight.name, 5, 38, { color: COL.cream });
     // floating damage
     if (this.float) drawText(ctx, this.float.text, W / 2, 130 - this.float.t * 30, { scale: this.float.text.length > 3 ? 1 : 3, align: 'center', color: COL.gold, shadow: COL.ink });
 
@@ -258,3 +259,8 @@ export const battleScene = {
 };
 
 const RETRY = { x: 84, y: 286, w: 120, h: 30 };
+
+/** The Christmas dinner is the same engine with the dinner phases. */
+export const dinnerScene = Object.create(battleScene, {
+  enter: { value() { state.checkpoint = snapshot(); battleScene.enter.call(this, { dinner: true }); } },
+});

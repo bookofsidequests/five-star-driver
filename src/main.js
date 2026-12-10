@@ -4,7 +4,9 @@ import { loadAll } from './assets.js';
 import { drawText } from './font.js';
 import { titleScene } from './scenes/title.js';
 import { mapScene } from './scenes/map.js';
-import { battleScene } from './scenes/battle.js';
+import { battleScene, dinnerScene } from './scenes/battle.js';
+import { certificateScene } from './scenes/certificate.js';
+import { golfScene } from './scenes/golf.js';
 
 function loading(p) {
   ctx.fillStyle = '#241e30'; ctx.fillRect(0, 0, W, H);
@@ -20,6 +22,9 @@ loadAll(loading).then(() => {
   register('title', titleScene);
   register('map', mapScene);
   register('battle', battleScene);
+  register('golf', golfScene);
+  register('dinner', dinnerScene);
+  register('certificate', certificateScene);
   start('title');
   if (location.search.includes('debug')) Promise.all([import('./engine.js'), import('./state.js')]).then(([e, s]) => { window.fsd = { game: e.game, go: e.go, state: s.state }; });
 }).catch(err => {
