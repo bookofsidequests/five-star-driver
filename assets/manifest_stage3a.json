@@ -1,0 +1,443 @@
+[
+ {
+  "asset": "grass_a",
+  "file": "assets/town/tiles/grass_a.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "grass_b",
+  "file": "assets/town/tiles/grass_b.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "grass_flowers",
+  "file": "assets/town/tiles/grass_flowers.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "grass_daffodils",
+  "file": "assets/town/tiles/grass_daffodils.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_1",
+  "file": "assets/town/tiles/road_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_2",
+  "file": "assets/town/tiles/road_2.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_3",
+  "file": "assets/town/tiles/road_3.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_4",
+  "file": "assets/town/tiles/road_4.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_5",
+  "file": "assets/town/tiles/road_5.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_6",
+  "file": "assets/town/tiles/road_6.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_7",
+  "file": "assets/town/tiles/road_7.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_8",
+  "file": "assets/town/tiles/road_8.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_9",
+  "file": "assets/town/tiles/road_9.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_10",
+  "file": "assets/town/tiles/road_10.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_11",
+  "file": "assets/town/tiles/road_11.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_12",
+  "file": "assets/town/tiles/road_12.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_13",
+  "file": "assets/town/tiles/road_13.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_14",
+  "file": "assets/town/tiles/road_14.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_15",
+  "file": "assets/town/tiles/road_15.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_tram_ns",
+  "file": "assets/town/tiles/road_tram_ns.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "road_tram_ew",
+  "file": "assets/town/tiles/road_tram_ew.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_1_0",
+  "file": "assets/town/tiles/river_1_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_1_1",
+  "file": "assets/town/tiles/river_1_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_2_0",
+  "file": "assets/town/tiles/river_2_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_2_1",
+  "file": "assets/town/tiles/river_2_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_3_0",
+  "file": "assets/town/tiles/river_3_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_3_1",
+  "file": "assets/town/tiles/river_3_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_4_0",
+  "file": "assets/town/tiles/river_4_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_4_1",
+  "file": "assets/town/tiles/river_4_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_5_0",
+  "file": "assets/town/tiles/river_5_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_5_1",
+  "file": "assets/town/tiles/river_5_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_6_0",
+  "file": "assets/town/tiles/river_6_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_6_1",
+  "file": "assets/town/tiles/river_6_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_7_0",
+  "file": "assets/town/tiles/river_7_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_7_1",
+  "file": "assets/town/tiles/river_7_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_8_0",
+  "file": "assets/town/tiles/river_8_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_8_1",
+  "file": "assets/town/tiles/river_8_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_9_0",
+  "file": "assets/town/tiles/river_9_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_9_1",
+  "file": "assets/town/tiles/river_9_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_10_0",
+  "file": "assets/town/tiles/river_10_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_10_1",
+  "file": "assets/town/tiles/river_10_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_11_0",
+  "file": "assets/town/tiles/river_11_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_11_1",
+  "file": "assets/town/tiles/river_11_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_12_0",
+  "file": "assets/town/tiles/river_12_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_12_1",
+  "file": "assets/town/tiles/river_12_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_13_0",
+  "file": "assets/town/tiles/river_13_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_13_1",
+  "file": "assets/town/tiles/river_13_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_14_0",
+  "file": "assets/town/tiles/river_14_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_14_1",
+  "file": "assets/town/tiles/river_14_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_15_0",
+  "file": "assets/town/tiles/river_15_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "river_15_1",
+  "file": "assets/town/tiles/river_15_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "bridge_ew_0",
+  "file": "assets/town/tiles/bridge_ew_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "bridge_ns_0",
+  "file": "assets/town/tiles/bridge_ns_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "sea_0",
+  "file": "assets/town/tiles/sea_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "shore_0",
+  "file": "assets/town/tiles/shore_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "bridge_ew_1",
+  "file": "assets/town/tiles/bridge_ew_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "bridge_ns_1",
+  "file": "assets/town/tiles/bridge_ns_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "sea_1",
+  "file": "assets/town/tiles/sea_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "shore_1",
+  "file": "assets/town/tiles/shore_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "paving_a",
+  "file": "assets/town/tiles/paving_a.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "paving_b",
+  "file": "assets/town/tiles/paving_b.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "sand_a",
+  "file": "assets/town/tiles/sand_a.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "sand_b",
+  "file": "assets/town/tiles/sand_b.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ }
+]

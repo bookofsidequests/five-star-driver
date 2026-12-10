@@ -1,0 +1,56 @@
+[
+ {
+  "asset": "Christ Church Cathedral",
+  "file": "assets/town/landmarks/cathedral.png",
+  "width": 132,
+  "height": 154,
+  "anchor": "bottom-centre",
+  "note": "stone gothic, spire with star, rose window",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Cardboard Cathedral",
+  "file": "assets/town/landmarks/cardboard_cathedral.png",
+  "width": 128,
+  "height": 112,
+  "anchor": "bottom-centre",
+  "note": "A-frame, glass triangles, container wings",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Bridge of Remembrance arch",
+  "file": "assets/town/landmarks/bridge_of_remembrance.png",
+  "width": 124,
+  "height": 88,
+  "anchor": "bottom-centre",
+  "note": "opening is transparent, road shows through",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Heritage tram frame 0",
+  "file": "assets/town/landmarks/tram_0.png",
+  "width": 88,
+  "height": 56,
+  "anchor": "bottom-centre",
+  "note": "2 frames, bob",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Heritage tram frame 1",
+  "file": "assets/town/landmarks/tram_1.png",
+  "width": 88,
+  "height": 56,
+  "anchor": "bottom-centre",
+  "note": "2 frames, bob",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Arts Centre with clock tower",
+  "file": "assets/town/landmarks/arts_centre.png",
+  "width": 148,
+  "height": 120,
+  "anchor": "bottom-centre",
+  "note": "neo-gothic stone, slate gables",
+  "status": "draft, awaiting approval"
+ }
+]

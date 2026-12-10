@@ -1,0 +1,383 @@
+[
+ {
+  "asset": "Golf fairway_a",
+  "file": "assets/town/golf/fairway_a.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Golf fairway_b",
+  "file": "assets/town/golf/fairway_b.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Golf rough",
+  "file": "assets/town/golf/rough.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Golf green",
+  "file": "assets/town/golf/green.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Golf bunker",
+  "file": "assets/town/golf/bunker.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Golf hedge",
+  "file": "assets/town/golf/hedge.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Golf tee",
+  "file": "assets/town/golf/tee.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Golf hole",
+  "file": "assets/town/golf/hole.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Golf water hazard frame 0",
+  "file": "assets/town/golf/water_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Golf water hazard frame 1",
+  "file": "assets/town/golf/water_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Golf ball",
+  "file": "assets/town/golf/ball.png",
+  "width": 18,
+  "height": 18,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Hole flag frame 0",
+  "file": "assets/town/golf/flag_0.png",
+  "width": 40,
+  "height": 76,
+  "anchor": "bottom-centre",
+  "note": "waving",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Sprinkler frame 0",
+  "file": "assets/town/golf/sprinkler_0.png",
+  "width": 40,
+  "height": 44,
+  "anchor": "bottom-centre",
+  "note": "obstacle",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Hole flag frame 1",
+  "file": "assets/town/golf/flag_1.png",
+  "width": 40,
+  "height": 76,
+  "anchor": "bottom-centre",
+  "note": "waving",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Sprinkler frame 1",
+  "file": "assets/town/golf/sprinkler_1.png",
+  "width": 40,
+  "height": 44,
+  "anchor": "bottom-centre",
+  "note": "obstacle",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Garden gnome obstacle",
+  "file": "assets/town/golf/gnome.png",
+  "width": 36,
+  "height": 48,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Christmas pudding bumper",
+  "file": "assets/town/golf/pudding.png",
+  "width": 52,
+  "height": 48,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Rock obstacle",
+  "file": "assets/town/golf/rock.png",
+  "width": 44,
+  "height": 36,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Aim arrow (points right, rotate in code)",
+  "file": "assets/town/golf/aim_arrow.png",
+  "width": 48,
+  "height": 20,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Star (full)",
+  "file": "assets/town/ui/star_full.png",
+  "width": 28,
+  "height": 28,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Star (empty)",
+  "file": "assets/town/ui/star_empty.png",
+  "width": 28,
+  "height": 28,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Move button subject normal",
+  "file": "assets/town/ui/btn_subject_0.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Move button subject pressed",
+  "file": "assets/town/ui/btn_subject_1.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Move button cuppa normal",
+  "file": "assets/town/ui/btn_cuppa_0.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Move button cuppa pressed",
+  "file": "assets/town/ui/btn_cuppa_1.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Move button nod normal",
+  "file": "assets/town/ui/btn_nod_0.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Move button nod pressed",
+  "file": "assets/town/ui/btn_nod_1.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Move button kai normal",
+  "file": "assets/town/ui/btn_kai_0.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Move button kai pressed",
+  "file": "assets/town/ui/btn_kai_1.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Move button radio normal",
+  "file": "assets/town/ui/btn_radio_0.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Move button radio pressed",
+  "file": "assets/town/ui/btn_radio_1.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Patience meter frame",
+  "file": "assets/town/ui/patience_meter.png",
+  "width": 132,
+  "height": 28,
+  "anchor": "bottom-centre",
+  "note": "segments sit inside, 10 x 9px, 3px gap from left x=22",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Patience segment full",
+  "file": "assets/town/ui/patience_seg_full.png",
+  "width": 13,
+  "height": 18,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Patience segment empty",
+  "file": "assets/town/ui/patience_seg_empty.png",
+  "width": 13,
+  "height": 18,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Tap marker frame 0",
+  "file": "assets/town/ui/tap_marker_0.png",
+  "width": 40,
+  "height": 40,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "House destination arrow frame 0",
+  "file": "assets/town/ui/destination_arrow_0.png",
+  "width": 32,
+  "height": 40,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Tap marker frame 1",
+  "file": "assets/town/ui/tap_marker_1.png",
+  "width": 40,
+  "height": 40,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "House destination arrow frame 1",
+  "file": "assets/town/ui/destination_arrow_1.png",
+  "width": 32,
+  "height": 40,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Dialogue panel (9-slice, 14px corners)",
+  "file": "assets/town/ui/panel_9slice.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Speech bubble",
+  "file": "assets/town/ui/speech_bubble.png",
+  "width": 76,
+  "height": 56,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Merry Christmas certificate frame",
+  "file": "assets/town/ui/certificate.png",
+  "width": 264,
+  "height": 188,
+  "anchor": "bottom-centre",
+  "note": "game prints name and text, 5 star slots at y=120",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Final boss: Christmas dinner frame 0",
+  "file": "assets/town/battle/boss_dinner_0.png",
+  "width": 304,
+  "height": 162,
+  "anchor": "bottom-centre",
+  "note": "2 frames, whole whanau around the table",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Final boss: Christmas dinner frame 1",
+  "file": "assets/town/battle/boss_dinner_1.png",
+  "width": 304,
+  "height": 162,
+  "anchor": "bottom-centre",
+  "note": "2 frames, whole whanau around the table",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Battle backdrop: backyard",
+  "file": "assets/town/battle/backyard.png",
+  "width": 320,
+  "height": 200,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Battle backdrop: dinner hall",
+  "file": "assets/town/battle/hall.png",
+  "width": 320,
+  "height": 200,
+  "status": "draft, awaiting approval"
+ }
+]

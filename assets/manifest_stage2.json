@@ -1,0 +1,155 @@
+[
+ {
+  "asset": "Uncle with Opinions battle sprite",
+  "file_pattern": "assets/whanau/uncle_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Uncle with Opinions map figure",
+  "file": "assets/whanau/uncle_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Mother in law battle sprite",
+  "file_pattern": "assets/whanau/mil_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Mother in law map figure",
+  "file": "assets/whanau/mil_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Cuzzie battle sprite",
+  "file_pattern": "assets/whanau/cuzzie_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Cuzzie map figure",
+  "file": "assets/whanau/cuzzie_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Nan battle sprite",
+  "file_pattern": "assets/whanau/nan_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Nan map figure",
+  "file": "assets/whanau/nan_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Dad with dad jokes battle sprite",
+  "file_pattern": "assets/whanau/dad_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Dad with dad jokes map figure",
+  "file": "assets/whanau/dad_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Auntie with too much kai battle sprite",
+  "file_pattern": "assets/whanau/auntie_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Auntie with too much kai map figure",
+  "file": "assets/whanau/auntie_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Niece in a tutu battle sprite",
+  "file_pattern": "assets/whanau/niece_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Niece in a tutu map figure",
+  "file": "assets/whanau/niece_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Koro with the one story battle sprite",
+  "file_pattern": "assets/whanau/koro_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Koro with the one story map figure",
+  "file": "assets/whanau/koro_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Nephew with the cards battle sprite",
+  "file_pattern": "assets/whanau/nephew_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Nephew with the cards map figure",
+  "file": "assets/whanau/nephew_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval"
+ }
+]

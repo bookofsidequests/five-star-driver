@@ -1,0 +1,1655 @@
+[
+ {
+  "asset": "Car down frame 1",
+  "file": "assets/vehicles/car_down_0.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage1.json"
+ },
+ {
+  "asset": "Car down frame 2",
+  "file": "assets/vehicles/car_down_1.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage1.json"
+ },
+ {
+  "asset": "Car left frame 1",
+  "file": "assets/vehicles/car_left_0.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage1.json"
+ },
+ {
+  "asset": "Car left frame 2",
+  "file": "assets/vehicles/car_left_1.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage1.json"
+ },
+ {
+  "asset": "Car right frame 1",
+  "file": "assets/vehicles/car_right_0.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage1.json"
+ },
+ {
+  "asset": "Car right frame 2",
+  "file": "assets/vehicles/car_right_1.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage1.json"
+ },
+ {
+  "asset": "Car up frame 1",
+  "file": "assets/vehicles/car_up_0.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage1.json"
+ },
+ {
+  "asset": "Car up frame 2",
+  "file": "assets/vehicles/car_up_1.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage1.json"
+ },
+ {
+  "asset": "Uncle with Opinions battle sprite",
+  "file_pattern": "assets/whanau/uncle_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Uncle with Opinions map figure",
+  "file": "assets/whanau/uncle_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Mother in law battle sprite",
+  "file_pattern": "assets/whanau/mil_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Mother in law map figure",
+  "file": "assets/whanau/mil_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Cuzzie battle sprite",
+  "file_pattern": "assets/whanau/cuzzie_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Cuzzie map figure",
+  "file": "assets/whanau/cuzzie_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Nan battle sprite",
+  "file_pattern": "assets/whanau/nan_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Nan map figure",
+  "file": "assets/whanau/nan_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Dad with dad jokes battle sprite",
+  "file_pattern": "assets/whanau/dad_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Dad with dad jokes map figure",
+  "file": "assets/whanau/dad_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Auntie with too much kai battle sprite",
+  "file_pattern": "assets/whanau/auntie_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Auntie with too much kai map figure",
+  "file": "assets/whanau/auntie_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Niece in a tutu battle sprite",
+  "file_pattern": "assets/whanau/niece_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Niece in a tutu map figure",
+  "file": "assets/whanau/niece_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Koro with the one story battle sprite",
+  "file_pattern": "assets/whanau/koro_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Koro with the one story map figure",
+  "file": "assets/whanau/koro_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Nephew with the cards battle sprite",
+  "file_pattern": "assets/whanau/nephew_battle_{0,1}.png",
+  "width": 80,
+  "height": 112,
+  "frames": 2,
+  "frame_notes": "0 idle, 1 talking",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "Nephew with the cards map figure",
+  "file": "assets/whanau/nephew_map.png",
+  "width": 40,
+  "height": 60,
+  "frames": 1,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage2.json"
+ },
+ {
+  "asset": "grass_a",
+  "file": "assets/town/tiles/grass_a.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "grass_b",
+  "file": "assets/town/tiles/grass_b.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "grass_flowers",
+  "file": "assets/town/tiles/grass_flowers.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "grass_daffodils",
+  "file": "assets/town/tiles/grass_daffodils.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_1",
+  "file": "assets/town/tiles/road_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_2",
+  "file": "assets/town/tiles/road_2.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_3",
+  "file": "assets/town/tiles/road_3.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_4",
+  "file": "assets/town/tiles/road_4.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_5",
+  "file": "assets/town/tiles/road_5.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_6",
+  "file": "assets/town/tiles/road_6.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_7",
+  "file": "assets/town/tiles/road_7.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_8",
+  "file": "assets/town/tiles/road_8.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_9",
+  "file": "assets/town/tiles/road_9.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_10",
+  "file": "assets/town/tiles/road_10.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_11",
+  "file": "assets/town/tiles/road_11.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_12",
+  "file": "assets/town/tiles/road_12.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_13",
+  "file": "assets/town/tiles/road_13.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_14",
+  "file": "assets/town/tiles/road_14.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_15",
+  "file": "assets/town/tiles/road_15.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_tram_ns",
+  "file": "assets/town/tiles/road_tram_ns.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "road_tram_ew",
+  "file": "assets/town/tiles/road_tram_ew.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_1_0",
+  "file": "assets/town/tiles/river_1_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_1_1",
+  "file": "assets/town/tiles/river_1_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_2_0",
+  "file": "assets/town/tiles/river_2_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_2_1",
+  "file": "assets/town/tiles/river_2_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_3_0",
+  "file": "assets/town/tiles/river_3_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_3_1",
+  "file": "assets/town/tiles/river_3_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_4_0",
+  "file": "assets/town/tiles/river_4_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_4_1",
+  "file": "assets/town/tiles/river_4_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_5_0",
+  "file": "assets/town/tiles/river_5_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_5_1",
+  "file": "assets/town/tiles/river_5_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_6_0",
+  "file": "assets/town/tiles/river_6_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_6_1",
+  "file": "assets/town/tiles/river_6_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_7_0",
+  "file": "assets/town/tiles/river_7_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_7_1",
+  "file": "assets/town/tiles/river_7_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_8_0",
+  "file": "assets/town/tiles/river_8_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_8_1",
+  "file": "assets/town/tiles/river_8_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_9_0",
+  "file": "assets/town/tiles/river_9_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_9_1",
+  "file": "assets/town/tiles/river_9_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_10_0",
+  "file": "assets/town/tiles/river_10_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_10_1",
+  "file": "assets/town/tiles/river_10_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_11_0",
+  "file": "assets/town/tiles/river_11_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_11_1",
+  "file": "assets/town/tiles/river_11_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_12_0",
+  "file": "assets/town/tiles/river_12_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_12_1",
+  "file": "assets/town/tiles/river_12_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_13_0",
+  "file": "assets/town/tiles/river_13_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_13_1",
+  "file": "assets/town/tiles/river_13_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_14_0",
+  "file": "assets/town/tiles/river_14_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_14_1",
+  "file": "assets/town/tiles/river_14_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_15_0",
+  "file": "assets/town/tiles/river_15_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "river_15_1",
+  "file": "assets/town/tiles/river_15_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "bridge_ew_0",
+  "file": "assets/town/tiles/bridge_ew_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "bridge_ns_0",
+  "file": "assets/town/tiles/bridge_ns_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "sea_0",
+  "file": "assets/town/tiles/sea_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "shore_0",
+  "file": "assets/town/tiles/shore_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "bridge_ew_1",
+  "file": "assets/town/tiles/bridge_ew_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "bridge_ns_1",
+  "file": "assets/town/tiles/bridge_ns_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "sea_1",
+  "file": "assets/town/tiles/sea_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "shore_1",
+  "file": "assets/town/tiles/shore_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "paving_a",
+  "file": "assets/town/tiles/paving_a.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "paving_b",
+  "file": "assets/town/tiles/paving_b.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "sand_a",
+  "file": "assets/town/tiles/sand_a.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "sand_b",
+  "file": "assets/town/tiles/sand_b.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3a.json"
+ },
+ {
+  "asset": "Christ Church Cathedral",
+  "file": "assets/town/landmarks/cathedral.png",
+  "width": 132,
+  "height": 154,
+  "anchor": "bottom-centre",
+  "note": "stone gothic, spire with star, rose window",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3b_landmarks.json"
+ },
+ {
+  "asset": "Cardboard Cathedral",
+  "file": "assets/town/landmarks/cardboard_cathedral.png",
+  "width": 128,
+  "height": 112,
+  "anchor": "bottom-centre",
+  "note": "A-frame, glass triangles, container wings",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3b_landmarks.json"
+ },
+ {
+  "asset": "Bridge of Remembrance arch",
+  "file": "assets/town/landmarks/bridge_of_remembrance.png",
+  "width": 124,
+  "height": 88,
+  "anchor": "bottom-centre",
+  "note": "opening is transparent, road shows through",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3b_landmarks.json"
+ },
+ {
+  "asset": "Heritage tram frame 0",
+  "file": "assets/town/landmarks/tram_0.png",
+  "width": 88,
+  "height": 56,
+  "anchor": "bottom-centre",
+  "note": "2 frames, bob",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3b_landmarks.json"
+ },
+ {
+  "asset": "Heritage tram frame 1",
+  "file": "assets/town/landmarks/tram_1.png",
+  "width": 88,
+  "height": 56,
+  "anchor": "bottom-centre",
+  "note": "2 frames, bob",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3b_landmarks.json"
+ },
+ {
+  "asset": "Arts Centre with clock tower",
+  "file": "assets/town/landmarks/arts_centre.png",
+  "width": 148,
+  "height": 120,
+  "anchor": "bottom-centre",
+  "note": "neo-gothic stone, slate gables",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3b_landmarks.json"
+ },
+ {
+  "asset": "House home frame 0",
+  "file": "assets/town/houses/house_home_0.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House home frame 1",
+  "file": "assets/town/houses/house_home_1.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House uncle frame 0",
+  "file": "assets/town/houses/house_uncle_0.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House uncle frame 1",
+  "file": "assets/town/houses/house_uncle_1.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House mil frame 0",
+  "file": "assets/town/houses/house_mil_0.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House mil frame 1",
+  "file": "assets/town/houses/house_mil_1.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House cuzzie frame 0",
+  "file": "assets/town/houses/house_cuzzie_0.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House cuzzie frame 1",
+  "file": "assets/town/houses/house_cuzzie_1.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House nan frame 0",
+  "file": "assets/town/houses/house_nan_0.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House nan frame 1",
+  "file": "assets/town/houses/house_nan_1.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House dad frame 0",
+  "file": "assets/town/houses/house_dad_0.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House dad frame 1",
+  "file": "assets/town/houses/house_dad_1.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House auntie frame 0",
+  "file": "assets/town/houses/house_auntie_0.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House auntie frame 1",
+  "file": "assets/town/houses/house_auntie_1.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House niece frame 0",
+  "file": "assets/town/houses/house_niece_0.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House niece frame 1",
+  "file": "assets/town/houses/house_niece_1.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House koro frame 0",
+  "file": "assets/town/houses/house_koro_0.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House koro frame 1",
+  "file": "assets/town/houses/house_koro_1.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House nephew frame 0",
+  "file": "assets/town/houses/house_nephew_0.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "House nephew frame 1",
+  "file": "assets/town/houses/house_nephew_1.png",
+  "width": 88,
+  "height": 84,
+  "anchor": "bottom-centre",
+  "note": "villa, 2 frames (lights twinkle)",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Christmas dinner hall frame 0",
+  "file": "assets/town/houses/dinner_hall_0.png",
+  "width": 136,
+  "height": 100,
+  "anchor": "bottom-centre",
+  "note": "final boss venue",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Christmas tree frame 0",
+  "file": "assets/town/props/christmas_tree_0.png",
+  "width": 64,
+  "height": 88,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Street lamp frame 0",
+  "file": "assets/town/props/street_lamp_0.png",
+  "width": 28,
+  "height": 68,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Avon punt frame 0",
+  "file": "assets/town/landmarks/punt_0.png",
+  "width": 76,
+  "height": 48,
+  "anchor": "bottom-centre",
+  "note": "place on a river tile",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Christmas dinner hall frame 1",
+  "file": "assets/town/houses/dinner_hall_1.png",
+  "width": 136,
+  "height": 100,
+  "anchor": "bottom-centre",
+  "note": "final boss venue",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Christmas tree frame 1",
+  "file": "assets/town/props/christmas_tree_1.png",
+  "width": 64,
+  "height": 88,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Street lamp frame 1",
+  "file": "assets/town/props/street_lamp_1.png",
+  "width": 28,
+  "height": 68,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Avon punt frame 1",
+  "file": "assets/town/landmarks/punt_1.png",
+  "width": 76,
+  "height": 48,
+  "anchor": "bottom-centre",
+  "note": "place on a river tile",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "pohutukawa",
+  "file": "assets/town/trees/pohutukawa.png",
+  "width": 104,
+  "height": 108,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "willow",
+  "file": "assets/town/trees/willow.png",
+  "width": 104,
+  "height": 116,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "oak",
+  "file": "assets/town/trees/oak.png",
+  "width": 100,
+  "height": 104,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "poplar",
+  "file": "assets/town/trees/poplar.png",
+  "width": 44,
+  "height": 116,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "cabbage_tree",
+  "file": "assets/town/trees/cabbage_tree.png",
+  "width": 84,
+  "height": 100,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Bench",
+  "file": "assets/town/props/bench.png",
+  "width": 52,
+  "height": 32,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Bin",
+  "file": "assets/town/props/bin.png",
+  "width": 24,
+  "height": 32,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Chalice sculpture",
+  "file": "assets/town/landmarks/chalice.png",
+  "width": 40,
+  "height": 100,
+  "anchor": "bottom-centre",
+  "note": "Cathedral Square",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Cave Rock (Sumner)",
+  "file": "assets/town/landmarks/cave_rock.png",
+  "width": 108,
+  "height": 80,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Re:START container shops",
+  "file": "assets/town/landmarks/restart_containers.png",
+  "width": 104,
+  "height": 80,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Present 0",
+  "file": "assets/town/props/present_0.png",
+  "width": 26,
+  "height": 26,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Present 1",
+  "file": "assets/town/props/present_1.png",
+  "width": 26,
+  "height": 26,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Present 2",
+  "file": "assets/town/props/present_2.png",
+  "width": 26,
+  "height": 26,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Present 3",
+  "file": "assets/town/props/present_3.png",
+  "width": 26,
+  "height": 26,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage3c_objects.json"
+ },
+ {
+  "asset": "Golf fairway_a",
+  "file": "assets/town/golf/fairway_a.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Golf fairway_b",
+  "file": "assets/town/golf/fairway_b.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Golf rough",
+  "file": "assets/town/golf/rough.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Golf green",
+  "file": "assets/town/golf/green.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Golf bunker",
+  "file": "assets/town/golf/bunker.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Golf hedge",
+  "file": "assets/town/golf/hedge.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Golf tee",
+  "file": "assets/town/golf/tee.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Golf hole",
+  "file": "assets/town/golf/hole.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Golf water hazard frame 0",
+  "file": "assets/town/golf/water_0.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Golf water hazard frame 1",
+  "file": "assets/town/golf/water_1.png",
+  "width": 32,
+  "height": 32,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Golf ball",
+  "file": "assets/town/golf/ball.png",
+  "width": 18,
+  "height": 18,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Hole flag frame 0",
+  "file": "assets/town/golf/flag_0.png",
+  "width": 40,
+  "height": 76,
+  "anchor": "bottom-centre",
+  "note": "waving",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Sprinkler frame 0",
+  "file": "assets/town/golf/sprinkler_0.png",
+  "width": 40,
+  "height": 44,
+  "anchor": "bottom-centre",
+  "note": "obstacle",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Hole flag frame 1",
+  "file": "assets/town/golf/flag_1.png",
+  "width": 40,
+  "height": 76,
+  "anchor": "bottom-centre",
+  "note": "waving",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Sprinkler frame 1",
+  "file": "assets/town/golf/sprinkler_1.png",
+  "width": 40,
+  "height": 44,
+  "anchor": "bottom-centre",
+  "note": "obstacle",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Garden gnome obstacle",
+  "file": "assets/town/golf/gnome.png",
+  "width": 36,
+  "height": 48,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Christmas pudding bumper",
+  "file": "assets/town/golf/pudding.png",
+  "width": 52,
+  "height": 48,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Rock obstacle",
+  "file": "assets/town/golf/rock.png",
+  "width": 44,
+  "height": 36,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Aim arrow (points right, rotate in code)",
+  "file": "assets/town/golf/aim_arrow.png",
+  "width": 48,
+  "height": 20,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Star (full)",
+  "file": "assets/town/ui/star_full.png",
+  "width": 28,
+  "height": 28,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Star (empty)",
+  "file": "assets/town/ui/star_empty.png",
+  "width": 28,
+  "height": 28,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Move button subject normal",
+  "file": "assets/town/ui/btn_subject_0.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Move button subject pressed",
+  "file": "assets/town/ui/btn_subject_1.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Move button cuppa normal",
+  "file": "assets/town/ui/btn_cuppa_0.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Move button cuppa pressed",
+  "file": "assets/town/ui/btn_cuppa_1.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Move button nod normal",
+  "file": "assets/town/ui/btn_nod_0.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Move button nod pressed",
+  "file": "assets/town/ui/btn_nod_1.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Move button kai normal",
+  "file": "assets/town/ui/btn_kai_0.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Move button kai pressed",
+  "file": "assets/town/ui/btn_kai_1.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Move button radio normal",
+  "file": "assets/town/ui/btn_radio_0.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Move button radio pressed",
+  "file": "assets/town/ui/btn_radio_1.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Patience meter frame",
+  "file": "assets/town/ui/patience_meter.png",
+  "width": 132,
+  "height": 28,
+  "anchor": "bottom-centre",
+  "note": "segments sit inside, 10 x 9px, 3px gap from left x=22",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Patience segment full",
+  "file": "assets/town/ui/patience_seg_full.png",
+  "width": 13,
+  "height": 18,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Patience segment empty",
+  "file": "assets/town/ui/patience_seg_empty.png",
+  "width": 13,
+  "height": 18,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Tap marker frame 0",
+  "file": "assets/town/ui/tap_marker_0.png",
+  "width": 40,
+  "height": 40,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "House destination arrow frame 0",
+  "file": "assets/town/ui/destination_arrow_0.png",
+  "width": 32,
+  "height": 40,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Tap marker frame 1",
+  "file": "assets/town/ui/tap_marker_1.png",
+  "width": 40,
+  "height": 40,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "House destination arrow frame 1",
+  "file": "assets/town/ui/destination_arrow_1.png",
+  "width": 32,
+  "height": 40,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Dialogue panel (9-slice, 14px corners)",
+  "file": "assets/town/ui/panel_9slice.png",
+  "width": 52,
+  "height": 52,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Speech bubble",
+  "file": "assets/town/ui/speech_bubble.png",
+  "width": 76,
+  "height": 56,
+  "anchor": "bottom-centre",
+  "note": "",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Merry Christmas certificate frame",
+  "file": "assets/town/ui/certificate.png",
+  "width": 264,
+  "height": 188,
+  "anchor": "bottom-centre",
+  "note": "game prints name and text, 5 star slots at y=120",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Final boss: Christmas dinner frame 0",
+  "file": "assets/town/battle/boss_dinner_0.png",
+  "width": 304,
+  "height": 162,
+  "anchor": "bottom-centre",
+  "note": "2 frames, whole whanau around the table",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Final boss: Christmas dinner frame 1",
+  "file": "assets/town/battle/boss_dinner_1.png",
+  "width": 304,
+  "height": 162,
+  "anchor": "bottom-centre",
+  "note": "2 frames, whole whanau around the table",
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Battle backdrop: backyard",
+  "file": "assets/town/battle/backyard.png",
+  "width": 320,
+  "height": 200,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ },
+ {
+  "asset": "Battle backdrop: dinner hall",
+  "file": "assets/town/battle/hall.png",
+  "width": 320,
+  "height": 200,
+  "status": "draft, awaiting approval",
+  "source": "manifest_stage4.json"
+ }
+]

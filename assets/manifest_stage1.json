@@ -1,0 +1,66 @@
+[
+ {
+  "asset": "Car down frame 1",
+  "file": "assets/vehicles/car_down_0.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Car down frame 2",
+  "file": "assets/vehicles/car_down_1.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Car left frame 1",
+  "file": "assets/vehicles/car_left_0.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Car left frame 2",
+  "file": "assets/vehicles/car_left_1.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Car right frame 1",
+  "file": "assets/vehicles/car_right_0.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Car right frame 2",
+  "file": "assets/vehicles/car_right_1.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Car up frame 1",
+  "file": "assets/vehicles/car_up_0.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval"
+ },
+ {
+  "asset": "Car up frame 2",
+  "file": "assets/vehicles/car_up_1.png",
+  "width": 64,
+  "height": 48,
+  "frames": 2,
+  "status": "draft, awaiting approval"
+ }
+]
