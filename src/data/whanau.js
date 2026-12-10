@@ -7,7 +7,7 @@ export const BALANCE = {
   small: 2,           // damage for any other move
   tiny: 1,            // damage for Nod And Smile on a non-weakness
   drain: 1,           // patience lost every time they speak
-  winRegen: 4,        // patience gained when someone joins the car
+  winRegen: 5,        // patience gained when someone joins the car
   lossRefill: 5,      // patience after losing a star
   bonusPatience: 1,   // what Nod And Smile restores
 };
