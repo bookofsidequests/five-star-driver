@@ -22,9 +22,9 @@ export const BALANCE = {
 // ---- The five moves, in button order ----
 export const MOVES = {
   subject: { label: 'Loudly Change Subject' },
-  cuppa:   { label: 'Offer A Cuppa' },
+  cuppa:   { label: 'Pour A Cuppa' },
   nod:     { label: 'Nod And Smile' },
-  kai:     { label: 'Pass The Kai' },
+  kai:     { label: 'Share The Kai' },
   radio:   { label: 'Turn Up The Radio' },
 };
 export const MOVE_ORDER = ['subject', 'cuppa', 'nod', 'kai', 'radio'];
@@ -47,7 +47,7 @@ export const WHANAU = {
     miss: ["That isn't even related!", 'Hang on, I was mid point.', "Don't interrupt a man with opinions."],
   },
   mil: {
-    key: 'mil', name: 'Mother In Law', labels: {},
+    key: 'mil', name: 'Mother In Law', labels: { kai: 'Take A Plate' },
     opener: ["You've filled out!", 'subject', 'filled out', 'Oh! Yes! Lovely weather for it.'],
     lines: [
       ['You look tired, darling. Sleeping at all?', 'cuppa', 'tired', 'A cuppa! You do spoil me.'],
@@ -92,14 +92,14 @@ export const WHANAU = {
       ['I used to hate facial hair, but it grew on me.', 'radio', 'grew on me', 'Worth it. Worth every groan.'],
       ['I could eat a horse. Or a hotdog.', 'kai', 'eat', 'Hotdog it is. Do not tell your mother.'],
       ['Do you KNOW your tyre pressure? Do you?', 'subject', 'tyre pressure', 'Never mind. Nobody ever knows.'],
-      ['Ah, I am tuckered out. Where is the kettle?', 'cuppa', 'kettle', 'Cheers. Dad needs a sit.'],
+      ['Ah, I am tuckered out. Is there a flask in here?', 'cuppa', 'flask', 'Cheers. Dad needs a sit.'],
       ['Did you see my new shed? Eh? EH?', 'nod', 'shed', 'Thanks mate. It has shelves.'],
       ['What do you call a fish with no eyes? A fsh.', 'radio', 'fsh', 'He is crying with laughter. Alone.'],
     ],
     miss: ['Not even a chuckle?', 'Tough crowd.', 'Dad jokes are an art, you know.'],
   },
   auntie: {
-    key: 'auntie', name: 'Auntie With Too Much Kai', labels: {},
+    key: 'auntie', name: 'Auntie With Too Much Kai', labels: { kai: 'Take A Plate', cuppa: 'Say Yes To A Brew' },
     opener: ['Take a plate, take two.', 'kai', 'plate', 'Good. Now take a second plate.'],
     lines: [
       ["You're all skin and bone! Eat something.", 'kai', 'Eat', 'Seconds! And a container for later.'],
@@ -118,14 +118,14 @@ export const WHANAU = {
       ["Can you go faster? My song is 120 beats.", 'radio', 'song', 'HIT THE CHORUS. Everyone sing.'],
       ['Watch my routine! Watch! Watch!', 'nod', 'Watch', 'Did you see the spin? You saw the spin.'],
       ['Why do grown ups talk about the weather?', 'subject', 'weather', 'Ooh, a tractor! Look! A tractor!'],
-      ["I'm thirsty. Is there hot chocolate?", 'cuppa', 'hot chocolate', 'With marshmallows? Best day ever.'],
+      ["I'm thirsty. Any hot chocolate in your flask?", 'cuppa', 'hot chocolate', 'With marshmallows? Best day ever.'],
       ["I'm starving. Are there snacks?", 'kai', 'snacks', 'Yay. Crumbs on the seats. Sorry.'],
       ['Do my tutu sparkles look dumb?', 'nod', 'sparkles', 'I KNEW it. Sparkly forever.'],
     ],
     miss: ["That's not my song!", "You're boring me.", 'Uncle! They are not listening!'],
   },
   koro: {
-    key: 'koro', name: 'Koro With The One Story', labels: { nod: 'Ask About The Fishing' },
+    key: 'koro', name: 'Koro With The One Story', labels: { nod: 'Ask About The Fishing', kai: 'Try The Fish' },
     opener: ['Did I ever tell you about the fish?', 'nod', 'fish', 'Forty minutes I fought that thing!'],
     lines: [
       ['It was THIS big. No, bigger than that.', 'nod', 'THIS big', 'Bigger! You get it. Nobody else does.'],
