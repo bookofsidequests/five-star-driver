@@ -4,8 +4,9 @@ import { img } from '../assets.js';
 import { sfx, isOn, setOn } from '../audio.js';
 import { drawText, textWidth, drawWrapped } from '../font.js';
 import { state, snapshot } from '../state.js';
-import { stars, patienceMeter, head, panel, inRect, COL, dim } from '../ui.js';
-import { WHANAU, KEYS } from '../data/whanau.js';
+import { hud, stars, patienceMeter, head, panel, inRect, COL, dim } from '../ui.js';
+import { WHANAU, KEYS, BALANCE } from '../data/whanau.js';
+import { addPatience } from '../state.js';
 import * as M from '../data/map.js';
 import { showHelp } from '../overlay.js';
 
@@ -67,6 +68,7 @@ export const mapScene = {
     this.pickup = null;
     this.toast = null;
     this.hintT = 6;
+    this.driveT = 0;
     this.cam = { x: 0, y: 0 };
     this.follow(true);
     if (params.toast) this.say(params.toast);
@@ -148,6 +150,15 @@ export const mapScene = {
     if (this.toast) { this.toast.t -= dt; if (this.toast.t <= 0) this.toast = null; }
     if (this.hintT > 0) this.hintT -= dt;
 
+    // patience slowly runs out while you drive, so golf flags are worth a detour
+    if (car.moving && state.patience > 0) {
+      this.driveT += dt;
+      if (this.driveT >= BALANCE.driveDrainSecs) {
+        this.driveT = 0; addPatience(-1);
+        if (state.patience <= 3) this.say('Patience is low! Park at a golf flag to refill it.', 3);
+      }
+    }
+
     if (car.path.length) {
       const [gx, gy] = center(car.path[0]);
       const dx = gx - car.x, dy = gy - car.y, d = Math.hypot(dx, dy);
@@ -227,8 +238,7 @@ export const mapScene = {
 
   drawHud(ctx) {
     ctx.fillStyle = 'rgba(36,30,48,.72)'; ctx.fillRect(0, 0, W, 62);
-    stars(ctx, 2, 2, state.stars);
-    patienceMeter(ctx, 152, 3, state.patience);
+    hud(ctx);
     // passengers
     KEYS.forEach((k, i) => { if (state.picked.includes(k)) head(ctx, k, 4 + i * 25, 36); else { ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(4 + i * 25 + 4, 36 + 4, 16, 16); } });
     // sound and help buttons

@@ -1,8 +1,8 @@
 // Small drawing helpers shared by scenes: panels, buttons, stars, patience meter, head icons.
 import { img } from './assets.js';
-import { H } from './engine.js';
+import { H, game } from './engine.js';
 import { drawText, textWidth } from './font.js';
-import { MAX_PATIENCE } from './state.js';
+import { MAX_PATIENCE, state } from './state.js';
 
 export const COL = { ink: '#241e30', cream: '#fff8e8', gold: '#f8c838', red: '#e0505a', green: '#78c850', teal: '#3a9aa8', dim: '#8a8298' };
 
@@ -66,3 +66,13 @@ export function textButton(ctx, r, label, opts = {}) {
 export function dim(ctx, a = 0.6) { ctx.fillStyle = `rgba(36,30,48,${a})`; ctx.fillRect(0, -64, 288, H + 128); }
 
 export { drawText, textWidth };
+
+/** Stars and patience meter. Identical on every screen, and the meter flashes when patience is low. */
+export function hud(ctx) {
+  stars(ctx, 2, 2, state.stars);
+  patienceMeter(ctx, 152, 3, state.patience);
+  if (state.patience <= 3 && Math.floor(game.time * 3) % 2 === 0) {
+    ctx.strokeStyle = COL.red; ctx.lineWidth = 2;
+    ctx.strokeRect(151, 2, 134, 30);
+  }
+}

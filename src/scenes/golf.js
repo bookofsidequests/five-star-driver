@@ -4,7 +4,7 @@ import { img } from '../assets.js';
 import { sfx } from '../audio.js';
 import { drawText, drawWrapped } from '../font.js';
 import { state, snapshot, MAX_PATIENCE } from '../state.js';
-import { stars, patienceMeter, panel, textButton, dim, inRect, COL } from '../ui.js';
+import { hud, stars, patienceMeter, panel, textButton, dim, inRect, COL } from '../ui.js';
 import { LEVELS, PAR } from '../data/golf.js';
 
 const FY = 48;                 // field top on screen
@@ -155,8 +155,7 @@ export const golfScene = {
   draw(ctx) {
     const f = flip(0.5);
     ctx.fillStyle = '#241e30'; ctx.fillRect(0, 0, W, H);
-    stars(ctx, 2, 2, state.stars);
-    patienceMeter(ctx, 152, 3, state.patience);
+    hud(ctx);
 
     ctx.save(); ctx.translate(0, FY);
     for (let r = 0; r < 13; r++) for (let c = 0; c < 9; c++) {

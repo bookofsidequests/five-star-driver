@@ -6,7 +6,7 @@ import { img } from '../assets.js';
 import { sfx } from '../audio.js';
 import { drawText, drawWrapped, wrapText } from '../font.js';
 import { state, addPatience, snapshot, restoreCheckpoint } from '../state.js';
-import { stars, patienceMeter, head, panel, inRect, textButton, dim, COL } from '../ui.js';
+import { hud, stars, patienceMeter, head, panel, inRect, textButton, dim, COL } from '../ui.js';
 import { BALANCE as B, MOVES, MOVE_ORDER, WHANAU, KEYS, DINNER } from '../data/whanau.js';
 
 const BTN_Y = 366, SLOT = 56;
@@ -67,7 +67,7 @@ export const battleScene = {
   /** They say a line, and every second turn it costs you some patience. */
   speak(line) {
     this.cur = line; this.shown = 0; this.state = 'speaking'; this.wait = 0;
-    if (this.turn % B.drainEvery === 0) addPatience(-B.drain);
+    if (this.turn % (this.fight.dinner ? B.dinnerDrainEvery : B.drainEvery) === 0) addPatience(-B.drain);
     if (state.patience <= 0) this.loseStar();
   },
 
@@ -175,8 +175,7 @@ export const battleScene = {
   draw(ctx) {
     ctx.fillStyle = '#241e30'; ctx.fillRect(0, 0, W, H);
     // HUD
-    stars(ctx, 2, 2, state.stars);
-    patienceMeter(ctx, 152, 3, state.patience);
+    hud(ctx);
 
     // backdrop and character
     ctx.drawImage(img('town/battle/' + this.fight.backdrop), 16, 0, 288, 200, 0, 34, 288, 200);
