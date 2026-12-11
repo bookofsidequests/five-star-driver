@@ -1,10 +1,10 @@
 // Golf scene: drag back to aim, release to hit. Finishing refills patience.
 import { game, go, flip, W, H } from '../engine.js';
 import { img } from '../assets.js';
-import { sfx } from '../audio.js';
+import { sfx, setOn, isOn } from '../audio.js';
 import { drawText, drawWrapped } from '../font.js';
 import { state, snapshot, MAX_PATIENCE } from '../state.js';
-import { hud, stars, patienceMeter, panel, textButton, dim, inRect, COL } from '../ui.js';
+import { hud, soundButton, stars, patienceMeter, panel, textButton, dim, inRect, COL } from '../ui.js';
 import { LEVELS, PAR } from '../data/golf.js';
 
 const FY = 48;                 // field top on screen
@@ -50,6 +50,7 @@ export const golfScene = {
 
   // ---------- input ----------
   onDown(x, y) {
+    if (inRect({ x: 250, y: 462, w: 34, h: 20 }, x, y)) { setOn(!isOn()); return; }
     if (this.mode === 'done') { if (this.t > 0.8 && inRect(CONTINUE, x, y)) go('map'); return; }
     if (this.mode !== 'aim') return;
     this.drag = { sx: x, sy: y, cx: x, cy: y };
@@ -67,7 +68,7 @@ export const golfScene = {
     this.strokes++;
     this.mode = 'roll';
     this.msg = '';
-    sfx('select');
+    sfx('putt');
   },
 
   // ---------- physics ----------
@@ -191,6 +192,7 @@ export const golfScene = {
     }
     ctx.restore();
 
+    soundButton(ctx, 462);
     // footer
     drawText(ctx, this.lv.name, W / 2, 468, { align: 'center', color: COL.gold });
     drawText(ctx, 'STROKES ' + this.strokes + '   PAR ' + PAR, W / 2, 481, { align: 'center', color: COL.cream });

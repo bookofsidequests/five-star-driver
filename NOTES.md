@@ -23,7 +23,7 @@
 - Pointer events only, no keyboard needed (Enter in the name box starts the game).
 
 ## Layer 6 (polish)
-- Sound is off until toggled (title screen or map HUD). WebAudio beeps only, no audio files. The toggle is not on the battle or golf screens, the choice carries over.
+- Sound is off until toggled. WebAudio only, no audio files. There is a toggle on every screen (big on the title, small in the corner elsewhere). Music is in `src/music.js` as text (NAME:BEATS), played by a lookahead scheduler in `src/audio.js`: Jingle Bells then We Wish You A Merry Christmas on the title and map, Silent Night for golf, an original loop for battles and dinner, We Wish You A Merry Christmas on the certificate. The carols are public domain. Dialogue plays a pitched blip per speaker as the line types out.
 - Fades between scenes, loading bar, How to play overlay (title and map), web manifest with icons (car sprite at integer scale on the dark background), favicon, mobile meta tags, no pull to refresh or double tap zoom.
 - `sw.js` is a network first service worker so the game reopens offline after one visit.
 - Release steps: bump `VERSION` in `src/version.js` and `CACHE` in `sw.js` together.

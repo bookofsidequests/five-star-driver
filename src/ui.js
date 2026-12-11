@@ -3,6 +3,7 @@ import { img } from './assets.js';
 import { H, game } from './engine.js';
 import { drawText, textWidth } from './font.js';
 import { MAX_PATIENCE, state } from './state.js';
+import { isOn } from './audio.js';
 
 export const COL = { ink: '#241e30', cream: '#fff8e8', gold: '#f8c838', red: '#e0505a', green: '#78c850', teal: '#3a9aa8', dim: '#8a8298' };
 
@@ -75,4 +76,13 @@ export function hud(ctx) {
     ctx.strokeStyle = COL.red; ctx.lineWidth = 2;
     ctx.strokeRect(151, 2, 134, 30);
   }
+}
+
+/** Small sound toggle for scenes that have no room for the big one. Returns the hit rectangle. */
+export function soundButton(ctx, y) {
+  const r = { x: 250, y, w: 34, h: 20 };
+  ctx.fillStyle = COL.cream; ctx.fillRect(r.x, r.y, r.w, r.h);
+  ctx.fillStyle = COL.ink; ctx.fillRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4);
+  drawText(ctx, isOn() ? 'SND' : 'MUTE', r.x + r.w / 2, r.y + 7, { align: 'center', color: isOn() ? COL.cream : COL.dim });
+  return r;
 }

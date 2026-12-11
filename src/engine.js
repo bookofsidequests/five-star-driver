@@ -1,5 +1,6 @@
 // Shared engine: canvas, scene switching with fades, pointer input, canvas scaling.
 import { img } from './assets.js';
+import { sceneMusic } from './audio.js';
 
 // Width is fixed. Height stretches (512 to 640) to match the phone, so the map fills tall screens.
 export const W = 288, BASE_H = 512;
@@ -33,6 +34,7 @@ function applySwitch() {
   game.scene && game.scene.exit && game.scene.exit();
   game.sceneName = name;
   game.scene = game.scenes[name];
+  sceneMusic(name);
   game.scene.enter && game.scene.enter(params || {});
   game.fadeDir = -1;
 }

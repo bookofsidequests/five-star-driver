@@ -3,12 +3,13 @@
 // Every line they say asks for one move (the gold key word). Right move hits hard, repeats do nothing.
 import { game, go, flip, W, H } from '../engine.js';
 import { img } from '../assets.js';
-import { sfx } from '../audio.js';
+import { sfx, blip, seedOf, setOn, isOn } from '../audio.js';
 import { drawText, drawWrapped, wrapText } from '../font.js';
 import { state, addPatience, snapshot, restoreCheckpoint } from '../state.js';
-import { hud, stars, patienceMeter, head, panel, inRect, textButton, dim, COL } from '../ui.js';
+import { hud, soundButton, stars, patienceMeter, head, panel, inRect, textButton, dim, COL } from '../ui.js';
 import { BALANCE as B, MOVES, MOVE_ORDER, WHANAU, KEYS, DINNER } from '../data/whanau.js';
 
+const SND_Y = 482;
 const BTN_Y = 366, SLOT = 56;
 const SPEECH = { x: 6, y: 256, w: 276, h: 72 };
 const rnd = (a) => a[Math.floor(Math.random() * a.length)];
@@ -92,6 +93,7 @@ export const battleScene = {
 
   // ---------- input ----------
   onDown(x, y) {
+    if (inRect({ x: 250, y: SND_Y, w: 34, h: 20 }, x, y)) { setOn(!isOn()); return; }
     if (this.overlay === 'win') { if (this.winT > 0.8) this.finish(); return; }
     if (this.state === 'gameover') { if (inRect(RETRY, x, y)) { restoreCheckpoint(); go('map'); } return; }
     if (this.state === 'speaking') { this.shown = 999; return; }
@@ -146,7 +148,7 @@ export const battleScene = {
       state.checkpoint = snapshot();
     }
     this.overlay = 'win'; this.winT = 0; this.state = 'win';
-    sfx('jingle');
+    sfx('fanfare');
   },
 
   finish() { go(this.fight.dinner ? 'certificate' : 'map'); },
@@ -158,7 +160,11 @@ export const battleScene = {
     if (this.float) { this.float.t += dt; if (this.float.t > 1) this.float = null; }
     if (this.flash > 0) this.flash -= dt;
     if (this.state === 'speaking') {
+      const before = Math.floor(this.shown);
       this.shown += dt * 38;
+      const now = Math.floor(this.shown);
+      if (now > before && now % 2 === 0 && now <= this.cur.t.length && this.cur.t[now - 1] !== ' ')
+        blip(seedOf(this.cur.who || this.fight.key || 'dinner'));
       if (this.shown >= this.cur.t.length + 3) this.state = 'choose';
     } else if (this.state === 'resolve') {
       this.wait -= dt;
@@ -250,6 +256,7 @@ export const battleScene = {
     drawText(ctx, 'IN THE CAR', 6, 478, { color: COL.dim });
     state.picked.forEach((k, i) => head(ctx, k, 8 + i * 25, 488));
 
+    soundButton(ctx, SND_Y);
     if (this.flash > 0) { ctx.fillStyle = `rgba(224,80,90,${this.flash * 0.4})`; ctx.fillRect(0, 0, W, H); }
     if (this.overlay === 'win') this.drawWin(ctx);
     if (this.state === 'gameover') this.drawGameOver(ctx);

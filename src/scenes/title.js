@@ -81,6 +81,7 @@ export const titleScene = {
     textButton(ctx, SOUND, isOn() ? 'SOUND ON' : 'SOUND OFF', { down: this.down === 'sound', color: COL.cream });
     textButton(ctx, HELP, 'HOW TO PLAY', { down: this.down === 'help', color: COL.cream });
     drawText(ctx, 'V' + VERSION, W - 6, H - 12, { align: 'right', color: COL.cream, shadow: COL.ink });
+    if (!isOn() && Math.floor(game.time * 2) % 2 === 0) drawText(ctx, 'TAP SOUND ON FOR MUSIC', W / 2, 440, { align: 'center', color: COL.ink, shadow: COL.cream });
     drawText(ctx, 'ONE FINGER. TAP TO PLAY.', W / 2, 470, { align: 'center', color: COL.cream, shadow: COL.ink });
   },
 };

@@ -1,10 +1,10 @@
 // Final screen: Merry Christmas certificate with the player's name and star rating.
 import { game, go, W, H } from '../engine.js';
 import { img } from '../assets.js';
-import { sfx } from '../audio.js';
+import { sfx, setOn, isOn } from '../audio.js';
 import { drawText, drawWrapped } from '../font.js';
 import { state, newRun } from '../state.js';
-import { textButton, inRect, COL } from '../ui.js';
+import { textButton, soundButton, inRect, COL } from '../ui.js';
 import { houses } from '../data/map.js';
 
 const CX = 12, CY = 70;                       // certificate position on screen
@@ -17,14 +17,17 @@ export const certificateScene = {
   enter() {
     this.t = 0;
     this.popped = 0;
-    sfx('jingle');
+    sfx('fanfare');
     this.down = false;
     this.bits = Array.from({ length: 40 }, (_, i) => ({
       x: (i * 53) % W, y: -((i * 37) % 300), v: 30 + (i * 17) % 40, c: CONFETTI[i % 5], w: 2 + i % 3,
     }));
   },
 
-  onDown(x, y) { if (inRect(AGAIN, x, y)) this.down = true; },
+  onDown(x, y) {
+    if (inRect({ x: 250, y: 440, w: 34, h: 20 }, x, y)) { setOn(!isOn()); return; }
+    if (inRect(AGAIN, x, y)) this.down = true;
+  },
   onUp(x, y) {
     if (this.down && inRect(AGAIN, x, y)) {
       newRun({ x: houses[0].door[0], y: houses[0].door[1] });
@@ -67,5 +70,6 @@ export const certificateScene = {
     drawWrapped(ctx, say, 20, 286, W - 40, { align: 'center', color: COL.cream });
     drawWrapped(ctx, 'Merry Christmas and thanks for the lifts.', 20, 314, W - 40, { align: 'center', color: COL.gold });
     textButton(ctx, AGAIN, 'PLAY AGAIN', { down: this.down });
+    soundButton(ctx, 440);
   },
 };
