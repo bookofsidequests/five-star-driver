@@ -6,6 +6,10 @@ import { titleScene } from './scenes/title.js';
 import { mapScene } from './scenes/map.js';
 import { battleScene, dinnerScene } from './scenes/battle.js';
 import { certificateScene } from './scenes/certificate.js';
+import { state, newRun } from './state.js';
+import { houses } from './data/map.js';
+import { KEYS } from './data/whanau.js';
+import { unlock } from './unlock.js';
 import { golfScene } from './scenes/golf.js';
 
 function loading(p) {
@@ -25,7 +29,21 @@ loadAll(loading).then(() => {
   register('golf', golfScene);
   register('dinner', dinnerScene);
   register('certificate', certificateScene);
-  start('title');
+  // Test shortcuts (URL parameters), so nothing needs replaying:
+  //   ?bonus       unlock the bonus golf on this device
+  //   ?golf=N      jump straight to hole N (1 to 9) of the bonus course
+  //   ?dinner      jump to the Christmas dinner with everyone in the car
+  //   ?end         jump to the certificate
+  const q = new URLSearchParams(location.search);
+  let first = 'title', params;
+  if (q.has('bonus') || q.has('golf')) unlock();
+  if (q.has('golf') || q.has('dinner') || q.has('end')) {
+    state.name = state.name || 'Tester';
+    newRun({ x: houses[0].door[0], y: houses[0].door[1] });
+    if (q.has('golf')) { first = 'golf'; params = { course: true, hole: Math.max(0, Math.min(8, (parseInt(q.get('golf'), 10) || 1) - 1)), scores: [] }; }
+    else { state.picked = [...KEYS]; first = q.has('dinner') ? 'dinner' : 'certificate'; }
+  }
+  start(first, params);
   if (location.search.includes('debug')) Promise.all([import('./engine.js'), import('./state.js')]).then(([e, s]) => { window.fsd = { game: e.game, go: e.go, state: s.state }; });
 }).catch(err => {
   ctx.fillStyle = '#241e30'; ctx.fillRect(0, 0, W, H);

@@ -34,3 +34,11 @@
 - Hagley Open is 9 holes (the 3 map holes plus 6 new ones in `src/data/golf.js`, pars 3 to 5, up to 22 rows tall). Tall holes scroll: the camera shows the flag for 1.6 seconds, then follows the ball.
 - Course mode ends with a scorecard and keeps a best score on the device. It never touches stars or patience in the main game.
 - A bot search (500 random shots per state) finds a way into the hole on all nine, the hardest in 4 shots.
+
+## Test shortcuts
+Add these to the game URL (they only affect the device you open them on):
+- `?bonus` unlocks the bonus golf (button appears on the title screen).
+- `?golf=N` jumps to hole N (1 to 9) of the Hagley Open, e.g. `?golf=9`. After a hole, Next Hole carries on from there.
+- `?dinner` jumps to the Christmas dinner with all nine relatives in the car.
+- `?end` jumps to the certificate (which also unlocks the bonus golf).
+- `?debug` exposes `window.fsd` (game, state, go) in the browser console.

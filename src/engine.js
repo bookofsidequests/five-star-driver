@@ -87,8 +87,8 @@ window.addEventListener('orientationchange', resize);
 resize();
 
 // ---- Main loop ----
-export function start(firstScene) {
-  go(firstScene);
+export function start(firstScene, params) {
+  go(firstScene, params);
   game.fadeDir = 1; game.fade = 1;       // first switch happens straight away
   let last = performance.now();
   function frame(now) {
