@@ -1,5 +1,5 @@
 // Network first, falls back to cache, so the game still opens offline after one visit.
-const CACHE = 'fsd-v0.4.0';   // keep in step with src/version.js
+const CACHE = 'fsd-v0.5.0';   // keep in step with src/version.js
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

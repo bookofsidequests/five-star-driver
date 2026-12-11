@@ -6,17 +6,20 @@ import { drawText, drawWrapped } from '../font.js';
 import { state, newRun } from '../state.js';
 import { textButton, soundButton, inRect, COL } from '../ui.js';
 import { houses } from '../data/map.js';
+import { unlock } from '../unlock.js';
 
 const CX = 12, CY = 70;                       // certificate position on screen
 const STAR_X = [59, 94, 129, 164, 199];       // star slot centres inside the frame
 const STAR_Y = 120;
 const AGAIN = { x: 84, y: 372, w: 120, h: 30 };
+const BONUS = { x: 44, y: 416, w: 200, h: 26 };
 const CONFETTI = ['#e0505a', '#f8c838', '#78c850', '#3a9aa8', '#fff8e8'];
 
 export const certificateScene = {
   enter() {
     this.t = 0;
     this.popped = 0;
+    unlock();                                   // the bonus course is now available from the title screen
     sfx('fanfare');
     this.down = false;
     this.bits = Array.from({ length: 40 }, (_, i) => ({
@@ -25,8 +28,9 @@ export const certificateScene = {
   },
 
   onDown(x, y) {
-    if (inRect({ x: 250, y: 440, w: 34, h: 20 }, x, y)) { setOn(!isOn()); return; }
+    if (inRect({ x: 250, y: 450, w: 34, h: 20 }, x, y)) { setOn(!isOn()); return; }
     if (inRect(AGAIN, x, y)) this.down = true;
+    if (inRect(BONUS, x, y) && this.t > 1) go('golf', { course: true, hole: 0, scores: [] });
   },
   onUp(x, y) {
     if (this.down && inRect(AGAIN, x, y)) {
@@ -70,6 +74,7 @@ export const certificateScene = {
     drawWrapped(ctx, say, 20, 286, W - 40, { align: 'center', color: COL.cream });
     drawWrapped(ctx, 'Merry Christmas and thanks for the lifts.', 20, 314, W - 40, { align: 'center', color: COL.gold });
     textButton(ctx, AGAIN, 'PLAY AGAIN', { down: this.down });
-    soundButton(ctx, 440);
+    textButton(ctx, BONUS, 'BONUS GOLF UNLOCKED', { color: '#78c850' });
+    soundButton(ctx, 450);
   },
 };

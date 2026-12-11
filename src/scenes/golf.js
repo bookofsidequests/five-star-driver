@@ -1,11 +1,13 @@
 // Golf scene: drag back to aim, release to hit. Finishing refills patience.
+// Course mode (the bonus Hagley Open) plays nine holes in a row with a scorecard and changes nothing in the main game.
 import { game, go, flip, W, H } from '../engine.js';
 import { img } from '../assets.js';
 import { sfx, setOn, isOn } from '../audio.js';
 import { drawText, drawWrapped } from '../font.js';
 import { state, snapshot, MAX_PATIENCE } from '../state.js';
 import { hud, soundButton, stars, patienceMeter, panel, textButton, dim, inRect, COL } from '../ui.js';
-import { LEVELS, PAR } from '../data/golf.js';
+import { LEVELS, COURSE, PAR } from '../data/golf.js';
+import { loadBest, saveBest } from '../unlock.js';
 
 const FY = 48;                 // field top on screen
 const TS = 32;
@@ -21,14 +23,22 @@ const OBJ = {
   sprinkler: { r: 7, bounce: 0.6, lift: 8 },
 };
 const CONTINUE = { x: 84, y: 330, w: 120, h: 28 };
+const VIEW_H = 416;            // visible field height
+const CARD_BTN = { x: 84, y: 372, w: 120, h: 28 };
+const CARD_MENU = { x: 84, y: 408, w: 120, h: 24 };
 
 export const golfScene = {
-  enter({ id = 0 } = {}) {
+  enter({ id = 0, course = false, hole = 0, scores = [] } = {}) {
+    this.course = course;
+    this.hole_i = hole;
+    this.scores = scores;
     this.id = id;
-    this.lv = LEVELS[id];
+    this.lv = course ? COURSE[hole] : LEVELS[id];
+    this.par = this.lv.par || PAR;
     this.tiles = this.lv.rows;
+    this.R = this.tiles.length;
     this.objs = this.lv.objects.map(o => ({ ...o, px: o.x * TS, py: o.y * TS }));
-    for (let r = 0; r < 13; r++) for (let c = 0; c < 9; c++) {
+    for (let r = 0; r < this.R; r++) for (let c = 0; c < 9; c++) {
       if (this.tiles[r][c] === 't') this.tee = [c * TS + 16, r * TS + 16];
       if (this.tiles[r][c] === 'o') this.hole = [c * TS + 16, r * TS + 16];
     }
@@ -36,22 +46,44 @@ export const golfScene = {
     this.last = [...this.tee];
     this.strokes = 0;
     this.drag = null;
-    this.mode = 'aim';           // aim, roll, sink, done
+    this.mode = 'aim';           // aim, roll, sink, done, card
     this.msg = 'Drag back to aim. Let go to hit.';
     this.result = null;
     this.t = 0;
+    // camera: tall holes scroll. Start by looking at the flag, then swing back to the ball.
+    this.preview = this.R * TS > VIEW_H ? 1.6 : 0;
+    this.camY = this.camTarget();
+    this.best = course ? loadBest() : null;
+  },
+
+  camTarget() {
+    const max = Math.max(0, this.R * TS - VIEW_H);
+    const focus = this.preview > 0 ? this.hole[1] : this.ball.y;
+    return Math.max(0, Math.min(max, focus - VIEW_H / 2));
   },
 
   tileAt(px, py) {
     const c = Math.floor(px / TS), r = Math.floor(py / TS);
-    if (c < 0 || r < 0 || c > 8 || r > 12) return 'h';
+    if (c < 0 || r < 0 || c > 8 || r >= this.R) return 'h';
     return this.tiles[r][c];
   },
 
   // ---------- input ----------
   onDown(x, y) {
     if (inRect({ x: 250, y: 462, w: 34, h: 20 }, x, y)) { setOn(!isOn()); return; }
-    if (this.mode === 'done') { if (this.t > 0.8 && inRect(CONTINUE, x, y)) go('map'); return; }
+    if (this.mode === 'card') {
+      if (inRect(CARD_BTN, x, y)) go('golf', { course: true, hole: 0, scores: [] });
+      else if (inRect(CARD_MENU, x, y)) go('title');
+      return;
+    }
+    if (this.mode === 'done') {
+      if (this.t > 0.8 && inRect(this.course ? { ...CONTINUE, y: 280 } : CONTINUE, x, y)) {
+        if (!this.course) go('map');
+        else if (this.hole_i < COURSE.length - 1) go('golf', { course: true, hole: this.hole_i + 1, scores: this.scores });
+        else { this.mode = 'card'; this.t = 0; sfx('fanfare'); }
+      }
+      return;
+    }
     if (this.mode !== 'aim') return;
     this.drag = { sx: x, sy: y, cx: x, cy: y };
   },
@@ -74,6 +106,8 @@ export const golfScene = {
   // ---------- physics ----------
   update(dt) {
     this.t += dt;
+    if (this.preview > 0) this.preview -= dt;
+    this.camY += (this.camTarget() - this.camY) * Math.min(1, dt * 5);
     if (this.mode === 'roll') {
       const steps = 4;
       for (let i = 0; i < steps && this.mode === 'roll'; i++) this.step(dt / steps);
@@ -143,6 +177,17 @@ export const golfScene = {
     if (this.mode === 'done') return;
     this.mode = 'done'; this.t = 0;
     this.strokes = Math.min(this.strokes, MAX_STROKES);
+    if (this.course) {
+      this.scores = [...this.scores, this.strokes];
+      this.result = {};
+      sfx(this.strokes <= this.par ? 'jingle' : 'star');
+      if (this.hole_i === COURSE.length - 1) {
+        const total = this.scores.reduce((a, b) => a + b, 0);
+        this.newBest = !this.best || total < this.best;
+        if (this.newBest) saveBest(total);
+      }
+      return;
+    }
     const bonus = this.strokes <= PAR && state.stars < 5;
     if (bonus) state.stars++;
     state.patience = MAX_PATIENCE;
@@ -156,10 +201,12 @@ export const golfScene = {
   draw(ctx) {
     const f = flip(0.5);
     ctx.fillStyle = '#241e30'; ctx.fillRect(0, 0, W, H);
-    hud(ctx);
+    if (this.course) this.drawCourseHeader(ctx); else hud(ctx);
 
-    ctx.save(); ctx.translate(0, FY);
-    for (let r = 0; r < 13; r++) for (let c = 0; c < 9; c++) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, FY, W, VIEW_H); ctx.clip();
+    ctx.translate(0, FY - Math.round(this.camY));
+    for (let r = 0; r < this.R; r++) for (let c = 0; c < 9; c++) {
       const t = this.tiles[r][c];
       const key = { h: 'hedge', f: (r + c) % 2 ? 'fairway_a' : 'fairway_b', r: 'rough', g: 'green', o: 'hole', b: 'bunker', w: 'water_' + f, t: 'tee' }[t];
       ctx.drawImage(img('town/golf/' + key), c * TS, r * TS);
@@ -195,14 +242,55 @@ export const golfScene = {
     soundButton(ctx, 462);
     // footer
     drawText(ctx, this.lv.name, W / 2, 468, { align: 'center', color: COL.gold });
-    drawText(ctx, 'STROKES ' + this.strokes + '   PAR ' + PAR, W / 2, 481, { align: 'center', color: COL.cream });
+    drawText(ctx, 'STROKES ' + this.strokes + '   PAR ' + this.par, W / 2, 481, { align: 'center', color: COL.cream });
     if (this.msg) drawWrapped(ctx, this.msg, 10, 495, W - 20, { align: 'center', color: COL.cream });
 
     if (this.mode === 'done') this.drawDone(ctx);
+    if (this.mode === 'card') this.drawCard(ctx);
+  },
+
+  drawCourseHeader(ctx) {
+    drawText(ctx, 'HAGLEY OPEN', 6, 6, { color: COL.gold, scale: 2 });
+    drawText(ctx, 'HOLE ' + (this.hole_i + 1) + ' OF ' + COURSE.length, 6, 26, { color: COL.cream });
+    const total = this.scores.reduce((a, b) => a + b, 0), par = COURSE.slice(0, this.scores.length).reduce((a, l) => a + l.par, 0);
+    const d = total - par;
+    drawText(ctx, this.scores.length ? 'SCORE ' + (d > 0 ? '+' : '') + d : 'SCORE E', W - 6, 14, { align: 'right', color: d < 0 ? COL.green : d > 0 ? COL.cream : COL.gold, scale: 2 });
+  },
+
+  drawCard(ctx) {
+    dim(ctx, 0.85);
+    panel(ctx, 8, 70, W - 16, 380);
+    drawText(ctx, 'SCORECARD', W / 2, 92, { align: 'center', scale: 2, color: COL.ink });
+    const labels = [['HOLE', 130], ['PAR', 148], ['YOU', 166]];
+    labels.forEach(([t, y]) => drawText(ctx, t, 18, y, { color: COL.ink }));
+    COURSE.forEach((l, i) => {
+      const x = 56 + i * 23, n = this.scores[i], d = n - l.par;
+      drawText(ctx, String(i + 1), x, 130, { color: COL.ink });
+      drawText(ctx, String(l.par), x, 148, { color: COL.dim });
+      drawText(ctx, String(n), x, 166, { color: d < 0 ? '#2a8a2a' : d > 0 ? '#b8282e' : COL.ink });
+    });
+    const total = this.scores.reduce((a, b) => a + b, 0), par = COURSE.reduce((a, l) => a + l.par, 0), diff = total - par;
+    drawText(ctx, 'TOTAL ' + total + '   PAR ' + par, W / 2, 196, { align: 'center', scale: 2, color: COL.ink });
+    drawText(ctx, diff === 0 ? 'LEVEL PAR' : Math.abs(diff) + (diff < 0 ? ' UNDER PAR' : ' OVER PAR'), W / 2, 224, { align: 'center', scale: 2, color: diff <= 0 ? '#2a8a2a' : '#b8282e' });
+    const say = diff <= -3 ? 'Champion of Hagley Park!' : diff <= 0 ? 'Par or better. Absolute legend.' : diff <= 6 ? 'A lovely round. Sunscreen and a pavlova.' : 'Good sport. Hagley will have you back.';
+    drawWrapped(ctx, say, 28, 256, W - 56, { align: 'center', color: COL.ink });
+    drawText(ctx, this.newBest ? 'NEW BEST!' : 'BEST ' + this.best, W / 2, 300, { align: 'center', scale: 2, color: this.newBest ? '#c89828' : COL.dim });
+    textButton(ctx, CARD_BTN, 'PLAY AGAIN', {});
+    textButton(ctx, CARD_MENU, 'MENU', { color: COL.cream });
   },
 
   drawDone(ctx) {
     dim(ctx, 0.6);
+    if (this.course) {
+      panel(ctx, 20, 150, W - 40, 190);
+      const n = this.strokes, d = n - this.par;
+      const title = n === 1 ? 'HOLE IN ONE!' : d <= -2 ? 'EAGLE!' : d === -1 ? 'BIRDIE!' : d === 0 ? 'PAR!' : d === 1 ? 'BOGEY' : 'KEEP AT IT';
+      drawText(ctx, title, W / 2, 176, { align: 'center', scale: 3, color: COL.ink });
+      drawText(ctx, 'IN ' + n + ' (PAR ' + this.par + ')', W / 2, 214, { align: 'center', scale: 2, color: COL.ink });
+      drawText(ctx, this.hole_i < COURSE.length - 1 ? 'NEXT UP: ' + COURSE[this.hole_i + 1].name : 'THAT WAS THE LAST HOLE', W / 2, 250, { align: 'center', color: COL.dim });
+      textButton(ctx, { ...CONTINUE, y: 280 }, this.hole_i < COURSE.length - 1 ? 'NEXT HOLE' : 'SCORECARD', { scale: 1 });
+      return;
+    }
     panel(ctx, 20, 120, W - 40, 260);
     const n = this.strokes;
     const title = n === 1 ? 'HOLE IN ONE!' : n === 2 ? 'BIRDIE!' : n === 3 ? 'PAR!' : n === 4 ? 'BOGEY' : 'KEEP AT IT';

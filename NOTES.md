@@ -28,3 +28,9 @@
 - `sw.js` is a network first service worker so the game reopens offline after one visit.
 - Release steps: bump `VERSION` in `src/version.js` and `CACHE` in `sw.js` together.
 - Add `?debug` to the URL to expose `window.fsd` (game, state) for testing.
+
+## Bonus golf (v0.5.0)
+- Reaching the certificate sets `fsd_bonus` in localStorage (see `src/unlock.js`, no personal data). The title screen then shows "Bonus golf: Hagley Open" and the certificate screen has a button for it.
+- Hagley Open is 9 holes (the 3 map holes plus 6 new ones in `src/data/golf.js`, pars 3 to 5, up to 22 rows tall). Tall holes scroll: the camera shows the flag for 1.6 seconds, then follows the ball.
+- Course mode ends with a scorecard and keeps a best score on the device. It never touches stars or patience in the main game.
+- A bot search (500 random shots per state) finds a way into the hole on all nine, the hardest in 4 shots.

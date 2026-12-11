@@ -8,11 +8,13 @@ import { textButton, inRect, COL } from '../ui.js';
 import { houses } from '../data/map.js';
 import { showHelp } from '../overlay.js';
 import { VERSION } from '../version.js';
+import { isUnlocked } from '../unlock.js';
 
 const input = document.getElementById('nameInput');
 const START = { x: 84, y: 346, w: 120, h: 30 };
-const SOUND = { x: 44, y: 410, w: 90, h: 24 };
-const HELP = { x: 154, y: 410, w: 90, h: 24 };
+const BONUS = { x: 44, y: 388, w: 200, h: 26 };
+const SOUND = { x: 44, y: 428, w: 90, h: 24 };
+const HELP = { x: 154, y: 428, w: 90, h: 24 };
 
 export const titleScene = {
   fullHeight: true,
@@ -21,6 +23,7 @@ export const titleScene = {
     input.value = state.name || loadName();
     this.down = null;
     this.warn = 0;
+    this.bonus = isUnlocked();
     this.carX = -60;
   },
   exit() { input.hidden = true; },
@@ -39,7 +42,7 @@ export const titleScene = {
 
   onDown(x, y) {
     input.blur();                                  // close the phone keyboard when tapping the canvas
-    for (const [r, id] of [[START, 'start'], [SOUND, 'sound'], [HELP, 'help']]) {
+    for (const [r, id] of [[START, 'start'], [SOUND, 'sound'], [HELP, 'help'], ...(this.bonus ? [[BONUS, 'bonus']] : [])]) {
       if (inRect(r, x, y)) { this.down = id; sfx('tap'); return; }
     }
     this.down = null;
@@ -49,6 +52,7 @@ export const titleScene = {
     if (id === 'start' && inRect(START, x, y)) this.begin();
     if (id === 'sound' && inRect(SOUND, x, y)) setOn(!isOn());
     if (id === 'help' && inRect(HELP, x, y)) { input.blur(); showHelp(); }
+    if (id === 'bonus' && inRect(BONUS, x, y)) { input.blur(); input.hidden = true; sfx('pickup'); go('golf', { course: true, hole: 0, scores: [] }); }
   },
 
   update(dt) {
@@ -78,11 +82,12 @@ export const titleScene = {
     drawText(ctx, warn ? 'TYPE YOUR NAME FIRST' : 'WHAT SHOULD THE PASSENGERS CALL YOU?', W / 2, 284, { align: 'center', color: warn ? COL.red : COL.ink, shadow: warn ? null : '#fff8e8' });
 
     textButton(ctx, START, 'START', { down: this.down === 'start', scale: 2 });
+    if (this.bonus) textButton(ctx, BONUS, 'BONUS GOLF: HAGLEY OPEN', { down: this.down === 'bonus', color: '#78c850' });
     textButton(ctx, SOUND, isOn() ? 'SOUND ON' : 'SOUND OFF', { down: this.down === 'sound', color: COL.cream });
     textButton(ctx, HELP, 'HOW TO PLAY', { down: this.down === 'help', color: COL.cream });
     drawText(ctx, 'V' + VERSION, W - 6, H - 12, { align: 'right', color: COL.cream, shadow: COL.ink });
-    if (!isOn() && Math.floor(game.time * 2) % 2 === 0) drawText(ctx, 'TAP SOUND ON FOR MUSIC', W / 2, 440, { align: 'center', color: COL.ink, shadow: COL.cream });
-    drawText(ctx, 'ONE FINGER. TAP TO PLAY.', W / 2, 470, { align: 'center', color: COL.cream, shadow: COL.ink });
+    if (!isOn() && Math.floor(game.time * 2) % 2 === 0) drawText(ctx, 'TAP SOUND ON FOR MUSIC', W / 2, 462, { align: 'center', color: COL.ink, shadow: COL.cream });
+    drawText(ctx, 'ONE FINGER. TAP TO PLAY.', W / 2, 482, { align: 'center', color: COL.cream, shadow: COL.ink });
   },
 };
 
