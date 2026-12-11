@@ -3,7 +3,7 @@ import { game, go, flip, W, H } from '../engine.js';
 import { img } from '../assets.js';
 import { sfx, isOn, setOn } from '../audio.js';
 import { drawText, textWidth, drawWrapped } from '../font.js';
-import { state, snapshot } from '../state.js';
+import { state, snapshot, MAX_PATIENCE } from '../state.js';
 import { hud, stars, patienceMeter, head, panel, inRect, COL, dim } from '../ui.js';
 import { WHANAU, KEYS, BALANCE } from '../data/whanau.js';
 import { addPatience } from '../state.js';
@@ -149,6 +149,12 @@ export const mapScene = {
     if (this.marker) { this.marker.t += dt; if (this.marker.t > 0.9) this.marker = null; }
     if (this.toast) { this.toast.t -= dt; if (this.toast.t <= 0) this.toast = null; }
     if (this.hintT > 0) this.hintT -= dt;
+
+    // first time patience drops below half, point the player at the golf flags
+    if (!state.lowTip && state.patience < MAX_PATIENCE / 2 && !this.pickup) {
+      state.lowTip = true;
+      this.say('Patience is below half! Drive to a golf flag in the park to recharge it.', 6);
+    }
 
     // patience slowly runs out while you drive, so golf flags are worth a detour
     if (car.moving && state.patience > 0) {

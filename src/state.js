@@ -9,6 +9,7 @@ export const state = {
   golfUsed: [],        // golf stop ids already played
   car: null,           // saved tile {x,y} when the player leaves the map
   checkpoint: null,    // snapshot taken after each win or golf hole
+  lowTip: false,       // true once the "find a golf flag" tip has been shown
 };
 
 export function loadName() {
@@ -19,7 +20,7 @@ export function saveName(n) {
 }
 
 export function newRun(startTile) {
-  Object.assign(state, { stars: 5, patience: MAX_PATIENCE, picked: [], golfUsed: [], car: { ...startTile } });
+  Object.assign(state, { stars: 5, patience: MAX_PATIENCE, picked: [], golfUsed: [], lowTip: false, car: { ...startTile } });
   state.checkpoint = snapshot();
 }
 
